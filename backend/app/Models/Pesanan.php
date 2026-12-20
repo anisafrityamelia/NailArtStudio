@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
+use App\Support\RingkasanPembayaran;
 use Illuminate\Database\Eloquent\Model;
 
 class Pesanan extends Model
 {
+    public function getRingkasanPembayaranAttribute(): array
+    {
+        return RingkasanPembayaran::make($this);
+    }
+
     protected $table = 'pesanan';
 
     protected $primaryKey = 'id_pesanan';
@@ -83,7 +89,7 @@ class Pesanan extends Model
             'id_pesanan'
         );
     }
-    
+
     public function pembayaran()
     {
         return $this->hasOne(Pembayaran::class, 'id_pesanan', 'id_pesanan');

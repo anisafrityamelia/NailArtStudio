@@ -1,4 +1,5 @@
 export type DetailPesananPelanggan = {
+  ringkasanPembayaran?: import("@/app/lib/ringkasan_pembayaran").RingkasanPembayaran;
   no?: number;
   kode?: string;
   layanan?: string;

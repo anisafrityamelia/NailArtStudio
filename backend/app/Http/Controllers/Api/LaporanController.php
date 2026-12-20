@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
-use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
@@ -14,8 +14,8 @@ class LaporanController extends Controller
      * Menampilkan laporan pesanan dan keuangan.
      *
      * Endpoint ini digunakan oleh admin untuk mengambil data laporan operasional
-     * Alia Oye Studio. Data laporan mencakup daftar pesanan selesai, statistik
-     * pesanan, total DP masuk, total uang masuk, nilai pesanan, sisa pelunasan,
+     * Alia Oye Studio. Data laporan mencakup DP terverifikasi, statistik
+     * pesanan, estimasi pelunasan studio, nilai pesanan, sisa pelunasan,
      * serta layanan terlaris.
      *
      * Laporan dapat difilter berdasarkan tanggal mulai, tanggal sampai, dan nama
@@ -24,7 +24,13 @@ class LaporanController extends Controller
      */
     public function index(Request $request)
     {
-         $statusAktif = [
+        $request->validate([
+            'tanggal_mulai' => ['nullable', 'date'],
+            'tanggal_sampai' => ['nullable', 'date', ...($request->filled('tanggal_mulai') ? ['after_or_equal:tanggal_mulai'] : [])],
+            'layanan' => ['nullable', 'string'],
+        ]);
+        $statusAktif = [
+            'menunggu_pembayaran',
             'menunggu_konfirmasi',
             'terjadwal',
             'diproses',
@@ -38,7 +44,7 @@ class LaporanController extends Controller
             'diproses',
             'siap_diambil',
         ];
-    
+
         $baseQuery = Pesanan::with([
             'pengguna',
             'layanan',
@@ -73,8 +79,10 @@ class LaporanController extends Controller
             ->get();
 
         $pesanan = (clone $baseQuery)
-            ->where('status', 'selesai')
-            ->orderByRaw("COALESCE(tanggal_pesanan, created_at) DESC")
+            ->where(function ($query) {
+                $query->where('status', 'selesai')->orWhereHas('pembayaran', fn ($payment) => $payment->where('status_verifikasi', 'terverifikasi'));
+            })
+            ->orderByRaw('COALESCE(tanggal_pesanan, created_at) DESC')
             ->get();
 
         // format data tabel
@@ -88,10 +96,6 @@ class LaporanController extends Controller
                     ? $item->pembayaran->nominal_pembayaran
                     : 0;
 
-            $pelunasan = $item->status === 'selesai'
-                ? max($hargaFinal - $dp, 0)
-                : 0;
-
             return [
                 'id' => $item->id_pesanan,
 
@@ -101,15 +105,13 @@ class LaporanController extends Controller
                     ? Carbon::parse($item->tanggal_pesanan)->format('d-M-y')
                     : Carbon::parse($item->created_at)->format('d-M-y'),
 
-                'pelanggan' =>
-                    $item->pengguna?->nama_pengguna ?? '-',
+                'pelanggan' => $item->pengguna?->nama_pengguna ?? '-',
 
-                'layanan' =>
-                    $item->layanan?->nama_layanan ?? '-',
+                'layanan' => $item->layanan?->nama_layanan ?? '-',
 
-                'hargaFinal' => 'Rp' . number_format($hargaFinal, 0, ',', '.'),
-                'dp' => 'Rp' . number_format($dp, 0, ',', '.'),
-                'pelunasan' => 'Rp' . number_format($pelunasan, 0, ',', '.'),
+                'hargaFinal' => $item->harga_final === null ? 'Belum ditentukan' : 'Rp'.number_format($hargaFinal, 0, ',', '.'),
+                'dp' => 'Rp'.number_format($dp, 0, ',', '.'),
+                'pelunasan' => $item->harga_final === null ? 'Menunggu harga final' : 'Rp'.number_format(max($hargaFinal - $dp, 0), 0, ',', '.'),
 
                 'status' => ucwords(str_replace('_', ' ', $item->status)),
             ];
@@ -125,7 +127,8 @@ class LaporanController extends Controller
             ? round(($pesananSelesai / $totalPesanan) * 100)
             : 0;
 
-        $pembayaranTerverifikasi = $pesananStatistik->filter(function ($item) {
+        // DP pada pesanan dibatalkan tetap tercatat selama tidak direversal gateway.
+        $pembayaranTerverifikasi = (clone $baseQuery)->whereHas('pembayaran', fn ($query) => $query->where('status_verifikasi', 'terverifikasi'))->get()->filter(function ($item) {
             return $item->pembayaran &&
                 $item->pembayaran->status_verifikasi === 'terverifikasi';
         });
@@ -153,7 +156,7 @@ class LaporanController extends Controller
                 return max($hargaFinal - $dp, 0);
             });
 
-        $totalUangMasuk = $totalDp + $totalPelunasanMasuk;
+        $menungguHargaFinal = $pembayaranTerverifikasi->whereIn('status', $statusBelumLunas)->whereNull('harga_final')->count();
 
         $sisaPelunasan = $pesananStatistik
             ->whereIn('status', $statusBelumLunas)
@@ -183,6 +186,7 @@ class LaporanController extends Controller
             ->count();
 
         $groupLayanan = $pesanan
+            ->where('status', 'selesai')
             ->groupBy(function ($item) {
                 return $item->layanan?->nama_layanan ?? 'Lainnya';
             })
@@ -201,7 +205,7 @@ class LaporanController extends Controller
             return [
                 'id' => $index + 1,
                 'nama' => $item['nama'],
-                'total' => $item['jumlah'] . ' Pesanan',
+                'total' => $item['jumlah'].' Pesanan',
                 'persen' => $jumlahTerbanyak > 0
                     ? round(($item['jumlah'] / $jumlahTerbanyak) * 100)
                     : 0,
@@ -232,31 +236,32 @@ class LaporanController extends Controller
                 'id' => 2,
                 'judul' => 'Pesanan Selesai',
                 'nilai' => $pesananSelesai,
-                'keterangan' => $persenSelesai . '% dari total pesanan',
+                'keterangan' => $persenSelesai.'% dari total pesanan',
             ],
             [
                 'id' => 3,
                 'judul' => 'DP Masuk',
-                'nilai' => 'Rp' . number_format($totalDp, 0, ',', '.'),
-                'keterangan' => $jumlahDpTerverifikasi . ' pembayaran tervalidasi',
-            ],
-            [
-                'id' => 4,
-                'judul' => 'Total Uang Masuk',
-                'nilai' => 'Rp' . number_format($totalUangMasuk, 0, ',', '.'),
-                'keterangan' => 'DP + pelunasan pesanan selesai',
+                'nilai' => 'Rp'.number_format($totalDp, 0, ',', '.'),
+                'keterangan' => $jumlahDpTerverifikasi.' pembayaran tervalidasi',
             ],
             [
                 'id' => 5,
                 'judul' => 'Nilai Pesanan',
-                'nilai' => 'Rp' . number_format($totalHargaFinal, 0, ',', '.'),
-                'keterangan' => 'Dari harga final pesanan aktif',
+                'nilai' => 'Rp'.number_format($totalHargaFinal, 0, ',', '.'),
+                'keterangan' => 'Harga final pesanan aktif dan selesai, sudah termasuk DP',
+            ],
+            [
+                'id' => 4,
+                'judul' => 'Pelunasan di Studio (Estimasi)',
+                'nilai' => 'Rp'.number_format($totalPelunasanMasuk, 0, ',', '.'),
+                'keterangan' => 'Harga final dikurangi DP pesanan selesai; penerimaan belum dicatat',
             ],
             [
                 'id' => 6,
                 'judul' => 'Sisa Pelunasan',
-                'nilai' => 'Rp' . number_format($sisaPelunasan, 0, ',', '.'),
-                'keterangan' => $jumlahBelumLunas . ' pesanan belum lunas',
+                'nilai' => 'Rp'.number_format($sisaPelunasan, 0, ',', '.'),
+                'keterangan' => $jumlahBelumLunas." pesanan aktif dengan sisa pembayaran\n"
+                    .$menungguHargaFinal.' pesanan sudah membayar DP, masih menunggu harga final',
             ],
         ];
 

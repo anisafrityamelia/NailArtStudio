@@ -92,10 +92,11 @@ export default function ModalGantiPassword({ isOpen, onClose }: Props) {
   };
 
   return (
-    <div className="password-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
+    <div onClick={(event) => { if (event.target === event.currentTarget) handleCloseAndReset(); }} className="password-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       {/* Overlay */}
       <div
         className="absolute inset-0"
+        onClick={handleCloseAndReset}
         aria-hidden="true"
       />
 

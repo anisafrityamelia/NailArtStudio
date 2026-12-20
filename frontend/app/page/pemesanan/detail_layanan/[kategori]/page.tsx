@@ -296,6 +296,7 @@ export default function DetailLayananPage() {
             setIsFormOpen(true);
             setShowBookingHint(false);
           }}
+          aria-label={`Pesan ${layanan.nama_layanan}`}
           className="detail-layanan-book flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E45082] to-[#7D344B] text-white shadow-[0_10px_25px_rgba(125,52,75,0.35)] transition-all duration-200 hover:-translate-y-1 hover:opacity-95"
         >
           <Plus size={26} />

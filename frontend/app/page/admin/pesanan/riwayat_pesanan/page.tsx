@@ -70,6 +70,7 @@ export default function RiwayatPesananPage() {
           (item: PesananApi, index: number) => ({
             no: index + 1,
             id_pesanan: item.id_pesanan,
+                        ringkasanPembayaran: item.ringkasan_pembayaran,
 
             kode: item.kode_pesanan,
 
@@ -150,7 +151,7 @@ export default function RiwayatPesananPage() {
               item.pembayaran?.nominal_pembayaran || "-",
 
             hargaFinal:
-              item.harga_final || "-",
+              String(item.harga_final ?? "-"),
 
             statusPembayaran:
               item.pembayaran?.status_verifikasi

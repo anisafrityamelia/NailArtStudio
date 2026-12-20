@@ -420,12 +420,13 @@ export const getNotifikasiPelangganNavbar = async (): Promise<NotifikasiNavbar[]
     }));
 };
 export type PesananApi = {
+  ringkasan_pembayaran?: import("./ringkasan_pembayaran").RingkasanPembayaran;
   id_pesanan: number;
   kode_pesanan: string;
   status: string;
   tanggal_pesanan: string;
   jam_pesanan: string;
-  harga_final?: string;
+  harga_final?: string | number | null;
   catatan_admin?: string;
   pengguna?: { nama_pengguna: string };
   user?: { nama_pengguna: string };
@@ -446,6 +447,7 @@ export type PesananApi = {
   detail_eyelash?: { jenis_lash: string; catatan?: string };
   detail_layanan_tambahan?: { area_waxing?: string; catatan?: string };
   pembayaran?: {
+    payment_provider?: "manual" | "midtrans";
     kode_pembayaran: string;
     nominal_pembayaran: string;
     status_verifikasi: string;

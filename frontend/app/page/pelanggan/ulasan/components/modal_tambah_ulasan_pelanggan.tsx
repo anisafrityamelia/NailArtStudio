@@ -137,6 +137,7 @@ export default function ModalTambahUlasanPelanggan({
                   <button
                     key={bintang}
                     type="button"
+                    aria-label={`Beri ${bintang} bintang`}
                     onClick={() => setRating(bintang)}
                     className="cursor-pointer transition hover:scale-105"
                   >

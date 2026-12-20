@@ -1,12 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { cekStatusDp, labelStatusDp, type StatusPembayaran } from "@/app/lib/pembayaran";
 import "./notif-berhasil.css";
 
 
 export default function NotifBerhasil() {
+  const searchParams = useSearchParams();
+  const rawId = searchParams.get("id") || "";
+  const id = /^[1-9]\d*$/.test(rawId) && Number.isSafeInteger(Number(rawId)) ? Number(rawId) : null;
+  return <KonfirmasiPembayaran key={rawId} idPesanan={id} />;
+}
+
+function KonfirmasiPembayaran({ idPesanan }: { idPesanan: number | null }) {
   const router = useRouter();
+  const [payment, setPayment] = useState<StatusPembayaran | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!idPesanan) return;
+    let cancelled = false;
+    const check = async () => {
+      try {
+        const result = await cekStatusDp(idPesanan);
+        if (!cancelled) setPayment(result);
+      } catch (cause) {
+        if (!cancelled) setError(cause instanceof Error ? cause.message : "Status pembayaran belum dapat diperiksa.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void check();
+    return () => { cancelled = true; };
+  }, [idPesanan]);
 
   return (
     <main className="relative min-h-screen overflow-y-auto px-4 sm:px-6">
@@ -35,13 +65,15 @@ export default function NotifBerhasil() {
           </div>
 
           {/* Text */}
-          <div className="mt-5 text-center text-[#7d344b]">
-            <p className="text-sm font-semibold leading-snug sm:text-base md:text-[15px] lg:text-[16px]">
-              Bukti transfer sudah kami terima!
-            </p>
-            <p className="text-sm font-semibold leading-snug sm:text-base md:text-[15px] lg:text-[16px]">
-              Kami akan segera memverifikasi pembayaran Anda.
-            </p>
+          <div className="mt-5 text-center text-[#7d344b]" aria-live="polite">
+            <h1 className="text-base font-semibold">
+              {!idPesanan ? "Periksa pembayaran pesanan" : loading ? "Memeriksa pembayaran..." : payment?.is_paid ? "Pembayaran DP Berhasil" : "Pembayaran belum dikonfirmasi"}
+            </h1>
+            {payment?.is_paid ? <>
+              <p className="mt-3">DP Rp50.000 sudah diterima dan dikonfirmasi otomatis.</p>
+              <p className="mt-2 text-sm">Sisa pembayaran dilakukan di studio setelah admin menentukan harga final.</p>
+            </> : <p className="mt-3 text-sm">{error || (payment ? labelStatusDp(payment) : "Lihat status terbaru melalui Pesanan Saya.")}</p>}
+            {error && <p role="alert" className="mt-2 text-sm">Pembayaran belum dapat dipastikan. Silakan periksa kembali.</p>}
           </div>
 
           {/* Button */}
@@ -51,8 +83,10 @@ export default function NotifBerhasil() {
               onClick={() => router.push("/page/pelanggan/pesanan")}
               className="notif-berhasil-button w-full cursor-pointer rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 shadow-soft-text"
             >
-              Selesai
+              Lihat Pesanan Saya
             </button>
+            {idPesanan && !payment?.is_paid && !loading && <Link href={`/page/pemesanan/pembayaran?id=${idPesanan}`}
+              className="mt-4 block text-center text-sm text-[#7d344b] underline">Kembali ke Pembayaran</Link>}
           </div>
         </section>
       </div>

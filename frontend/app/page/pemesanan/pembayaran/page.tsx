@@ -12,70 +12,46 @@ import {
   UploadPreviewReadonly,
 } from "./components/detail_pesanan_fields";
 import { getDetailPesanan } from "@/app/lib/pesanan";
-import { uploadPembayaran } from "@/app/lib/pembayaran";
+import MidtransCheckout from "./components/midtrans_checkout";
 
 export default function PembayaranUniversal() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const idPesanan = searchParams.get("id");
 
+  if (!idPesanan || !/^[1-9]\d*$/.test(idPesanan) || !Number.isSafeInteger(Number(idPesanan))) {
+    return <main className="p-8 text-center text-[#7d344b]">
+      <h1 className="font-semibold">Pesanan tidak ditemukan</h1>
+      <p>Pilih pesanan yang ingin dibayar melalui Pesanan Saya.</p>
+      <a href="/page/pelanggan/pesanan" className="underline">Lihat Pesanan Saya</a>
+    </main>;
+  }
+
+  return <PembayaranPesanan key={idPesanan} idPesanan={idPesanan} />;
+}
+
+function PembayaranPesanan({ idPesanan }: { idPesanan: string }) {
+  const router = useRouter();
+
   const [pesanan, setPesanan] = useState<PesananApi | null>(null);
-  const [buktiPembayaran, setBuktiPembayaran] = useState<File | null>(null);
-  const [loading, setLoading] = useState(false);
   const [loadingPesanan, setLoadingPesanan] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!idPesanan) {
-      setError("ID pesanan tidak ditemukan");
-      setLoadingPesanan(false);
-      return;
-    }
-
+    let cancelled = false;
     const fetchPesanan = async () => {
       try {
         const data = await getDetailPesanan(idPesanan);
-        setPesanan(data);
+        if (!cancelled) setPesanan(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Permintaan gagal.");
+        if (!cancelled) setError(err instanceof Error ? err.message : "Permintaan gagal.");
       } finally {
-        setLoadingPesanan(false);
+        if (!cancelled) setLoadingPesanan(false);
       }
     };
 
     fetchPesanan();
+    return () => { cancelled = true; };
   }, [idPesanan]);
-
-  const handleSubmitPembayaran = async () => {
-    setError("");
-
-    if (!idPesanan) {
-      setError("ID pesanan tidak ditemukan");
-      return;
-    }
-
-    if (!buktiPembayaran) {
-      setError("Bukti pembayaran wajib diunggah");
-      return;
-    }
-
-    try {
-      setLoading(true);
-
-      const formData = new FormData();
-
-      formData.append("id_pesanan", String(idPesanan));
-      formData.append("bukti_pembayaran", buktiPembayaran);
-
-      await uploadPembayaran(formData);
-
-      router.push("/page/pemesanan/notif_berhasil");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Permintaan gagal.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const renderDetailLayanan = () => {
     if (pesanan?.detail_nail_art) {
@@ -271,6 +247,7 @@ export default function PembayaranUniversal() {
           <div className="pembayaran-header sticky top-0 z-10 flex items-center border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-3 shadow-soft-text">
             <button
               type="button"
+              aria-label="Kembali"
               onClick={() => router.back()}
               className="cursor-pointer rounded-full p-1 text-[#7D344B] hover:bg-[#f8dfe8]"
             >
@@ -289,7 +266,7 @@ export default function PembayaranUniversal() {
               <p className="text-center text-sm font-medium">
                 Memuat detail pesanan...
               </p>
-            ) : (
+            ) : pesanan ? (
               <>
                 <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
                   <h2 className="mb-4 text-sm font-semibold sm:text-base">
@@ -316,54 +293,13 @@ export default function PembayaranUniversal() {
                   </div>
                 </div>
 
-                <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
-                  <h2 className="mb-4 text-sm font-semibold sm:text-base">
-                    Detail Pembayaran
-                  </h2>
-
-                  <p className="mb-4 text-xs font-medium leading-relaxed sm:text-sm">
-                    Silakan lakukan pembayaran DP sebesar Rp50.000 melalui
-                    transfer ke rekening berikut, kemudian unggah bukti transfer
-                    Anda untuk verifikasi.
-                  </p>
-
-                  <div className="space-y-3">
-                    <InputReadonly label="BCA" value="1234567890" />
-                    <InputReadonly label="BNI" value="9876543210" />
-                    <InputReadonly label="Mandiri" value="1122334455" />
-                  </div>
-                </div>
-
-                <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
-                  <h2 className="mb-4 text-sm font-semibold sm:text-base">
-                    Unggah Bukti Transfer
-                  </h2>
-
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        setBuktiPembayaran(e.target.files[0]);
-                      }
-                    }}
-                    className="w-full rounded-md border border-[#dd98ad] bg-white px-3 py-1.5 text-xs text-[#7D344B] outline-none shadow-soft-text sm:text-sm file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#e6b1c2] file:px-3 file:py-1 file:text-white hover:file:bg-[#dd98ad]"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleSubmitPembayaran}
-                  disabled={loading}
-                  className="pembayaran-submit mt-1 cursor-pointer w-full rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-1.5 text-xs font-medium text-white shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 sm:text-sm mb-2 disabled:opacity-60"
-                >
-                  {loading ? "Memproses..." : "Kirim"}
-                </button>
+                <MidtransCheckout idPesanan={Number(idPesanan)} statusPesanan={pesanan.status}
+                  pembayaranManual={Boolean(pesanan.pembayaran && pesanan.pembayaran.payment_provider !== "midtrans")} />
               </>
-            )}
+            ) : null}
 
             {error && (
-              <p className="text-center text-sm text-red-600">
+              <p role="alert" className="text-center text-sm text-red-600">
                 {error}
               </p>
             )}

@@ -1,23 +1,26 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\LayananController;
-use App\Http\Controllers\Api\GambarLayananController;
-use App\Http\Controllers\Api\ManajemenPenggunaController;
-use App\Http\Controllers\Api\PesananController;
-use App\Http\Controllers\Api\PembayaranController;
-use App\Http\Controllers\Api\KategoriHargaLayananController;
-use App\Http\Controllers\Api\PengaturanBookingController;
-use App\Http\Controllers\Api\JadwalKhususController;
-use App\Http\Controllers\Api\KapasitasKhususController;
-use App\Http\Controllers\Api\UlasanController;
 use App\Http\Controllers\Api\BerandaController;
 use App\Http\Controllers\Api\DasborAdminController;
+use App\Http\Controllers\Api\GambarLayananController;
+use App\Http\Controllers\Api\JadwalKhususController;
+use App\Http\Controllers\Api\KapasitasKhususController;
+use App\Http\Controllers\Api\KategoriHargaLayananController;
 use App\Http\Controllers\Api\LaporanController;
+use App\Http\Controllers\Api\LayananController;
+use App\Http\Controllers\Api\ManajemenPenggunaController;
+use App\Http\Controllers\Api\MidtransNotificationController;
+use App\Http\Controllers\Api\PembayaranController;
+use App\Http\Controllers\Api\PembayaranMidtransController;
+use App\Http\Controllers\Api\PengaturanBookingController;
+use App\Http\Controllers\Api\PesananController;
+use App\Http\Controllers\Api\UlasanController;
+use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/midtrans/notification', MidtransNotificationController::class)->middleware('throttle:120,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
@@ -27,14 +30,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('/dashboard', function () {
             return response()->json([
-                'message' => 'Ini dashboard admin'
+                'message' => 'Ini dashboard admin',
             ]);
         });
         Route::get('/layanan', [LayananController::class, 'index']);
         Route::post('/layanan', [LayananController::class, 'store']);
         Route::put('/layanan/{id}', [LayananController::class, 'update']);
         Route::delete('/layanan/{id}', [LayananController::class, 'destroy']);
-        
+
         Route::post('/layanan/{id_layanan}/gambar', [GambarLayananController::class, 'store']);
         Route::post('/gambar-layanan/{id_gambar}/replace', [GambarLayananController::class, 'replace']);
         Route::delete('/gambar-layanan/{id_gambar}', [GambarLayananController::class, 'destroy']);
@@ -84,13 +87,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:pelanggan')->prefix('pelanggan')->group(function () {
         Route::get('/dashboard', function () {
             return response()->json([
-                'message' => 'Ini dashboard pelanggan'
+                'message' => 'Ini dashboard pelanggan',
             ]);
         });
 
         Route::put('/profile', [AuthController::class, 'updateProfile']);
         Route::post('/profile/foto', [AuthController::class, 'updateFotoProfil']);
-        
+
         Route::post('/pesanan/nail-art', [PesananController::class, 'storeNailArt']);
         Route::post('/pesanan/press-on', [PesananController::class, 'storePressOn']);
         Route::post('/pesanan/eyelash', [PesananController::class, 'storeEyelash']);
@@ -100,7 +103,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/pesanan/{id}', [PesananController::class, 'show']);
 
         Route::post('/pembayaran', [PembayaranController::class, 'store']);
-    
+        Route::post('/pembayaran/snap', [PembayaranMidtransController::class, 'snap'])->middleware('throttle:10,1');
+        // Parameter id pada endpoint Midtrans adalah ID pesanan.
+        Route::get('/pembayaran/{id}/status', [PembayaranMidtransController::class, 'status'])->whereNumber('id')->middleware('throttle:30,1');
+        Route::post('/pembayaran/{id}/retry', [PembayaranMidtransController::class, 'retry'])->whereNumber('id')->middleware('throttle:10,1');
+
         Route::get('/slot-booking', [PengaturanBookingController::class, 'slotTersedia']);
 
         Route::get('/ulasan', [UlasanController::class, 'index']);

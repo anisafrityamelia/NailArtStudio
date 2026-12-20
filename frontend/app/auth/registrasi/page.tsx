@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
+import API_BASE_URL from "@/app/lib/api";
 import "./registrasi.css";
 
 export default function RegistrasiPage() {
@@ -34,7 +35,7 @@ export default function RegistrasiPage() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:8000/api/register", {
+      const response = await fetch(`${API_BASE_URL}/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

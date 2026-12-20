@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\PengaturanBooking;
 use App\Models\JadwalKhusus;
 use App\Models\KapasitasKhusus;
-use App\Models\Pesanan;
 use App\Models\Layanan;
+use App\Models\PengaturanBooking;
+use App\Services\SlotBookingService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -60,7 +60,7 @@ class PengaturanBookingController extends Controller
         $pengaturan = PengaturanBooking::first();
 
         if (! $pengaturan) {
-            $pengaturan = new PengaturanBooking();
+            $pengaturan = new PengaturanBooking;
         }
 
         $pengaturan->fill([
@@ -132,17 +132,11 @@ class PengaturanBookingController extends Controller
             ? $jadwalKhusus->jam_tutup
             : $pengaturan->jam_tutup;
 
-        $jamBuka = Carbon::parse($tanggal . ' ' . $jamBukaAktif);
-        $jamTutup = Carbon::parse($tanggal . ' ' . $jamTutupAktif);
+        $jamBuka = Carbon::parse($tanggal.' '.$jamBukaAktif);
+        $jamTutup = Carbon::parse($tanggal.' '.$jamTutupAktif);
 
-        $pesananTanggalIni = Pesanan::with('layanan')
+        $pesananTanggalIni = app(SlotBookingService::class)->reserving()->with('layanan')
             ->whereDate('tanggal_pesanan', $tanggal)
-            ->whereIn('status', [
-                'menunggu_konfirmasi',
-                'terjadwal',
-                'diproses',
-                'siap_diambil',
-            ])
             ->get();
 
         $slots = [];
@@ -159,7 +153,7 @@ class PengaturanBookingController extends Controller
                     continue;
                 }
 
-                $mulaiPesanan = Carbon::parse($tanggal . ' ' . $pesanan->jam_pesanan);
+                $mulaiPesanan = Carbon::parse($tanggal.' '.$pesanan->jam_pesanan);
                 $selesaiPesanan = $mulaiPesanan->copy()->addMinutes(
                     (int) $pesanan->layanan->durasi_menit
                 );

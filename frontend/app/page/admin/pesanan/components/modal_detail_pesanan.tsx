@@ -1,5 +1,6 @@
 "use client";
 
+import RingkasanPembayaranPanel from "@/app/components/ui/ringkasan_pembayaran";
 import { X } from "lucide-react";
 import { DetailPesanan } from "./detail_pesanan/detail_pesanan_types";
 import {
@@ -61,12 +62,12 @@ export default function ModalDetailPesanan({
   isOpen,
   onClose,
   data,
-  variant = "masuk",
+
 }: PropsModalDetailPesanan) {
   if (!isOpen) return null;
 
   return (
-    <div className="detail-pesanan-modal admin-pesanan-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6"
+    <div onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} role="dialog" aria-modal="true" aria-label="Detail Pesanan" className="detail-pesanan-modal admin-pesanan-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6"
     >
       <div className="detail-pesanan-card max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl"
         onClick={(e) => e.stopPropagation()}
@@ -76,6 +77,7 @@ export default function ModalDetailPesanan({
             Detail Pesanan
           </h2>
           <button
+            aria-label="Tutup detail pesanan"
             onClick={onClose}
             type="button"
             className="rounded-full p-1 text-[#7D344B] transition hover:bg-[#f8dfe8] cursor-pointer"
@@ -112,26 +114,11 @@ export default function ModalDetailPesanan({
               Detail Pembayaran
             </h3>
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <InputReadonly label="Kode Pembayaran" value={data?.kodePembayaran} />
-              <InputReadonly label="Nominal Pembayaran" value={data?.nominalPembayaran} />
-              <InputReadonly label="Harga Final" value={data?.hargaFinal} />
-              <InputReadonly label="Status Pembayaran" value={data?.statusPembayaran} />
-              <InputReadonly label="Tanggal Pembayaran" value={data?.tanggalPembayaran} />
-              
-              {(variant === "aktif" || variant === "riwayat") && (
-                <InputReadonly label="Tanggal Verifikasi" value={data?.tanggalVerifikasi} />
-              )}
-
-              <UploadPreviewReadonly
-                label="Bukti Transfer"
-                src={data?.buktiTransfer}
-                alt="Bukti Transfer"
-              />
-
-              {(variant === "aktif" || variant === "riwayat") && (
-                <TextareaReadonly label="Catatan Admin" value={data?.catatanAdmin} rows={5} />
-              )}
+            <div className="space-y-4">
+              <RingkasanPembayaranPanel summary={data?.ringkasanPembayaran} statusPesanan={data?.status} />
+              {data?.ringkasanPembayaran?.provider === "manual" && <UploadPreviewReadonly
+                label="Bukti Transfer" src={data?.buktiTransfer} alt="Bukti Transfer" />}
+              <TextareaReadonly label="Catatan Admin" value={data?.catatanAdmin} rows={5} />
             </div>
           </div>
         </div>

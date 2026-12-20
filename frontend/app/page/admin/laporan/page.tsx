@@ -130,7 +130,7 @@ export default function LaporanPage() {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
     doc.setTextColor(0, 0, 0);
-    doc.text("Laporan Pendapatan", pageWidth / 2, 15, {
+    doc.text("Laporan Pesanan dan Pembayaran DP", pageWidth / 2, 15, {
       align: "center",
     });
 
@@ -196,7 +196,7 @@ export default function LaporanPage() {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12);
     doc.setTextColor(0, 0, 0);
-    doc.text("Data Pesanan", 14, afterStatistik);
+    doc.text("Data Pesanan (pelunasan studio berupa perhitungan)", 14, afterStatistik);
 
     autoTable(doc, {
       startY: afterStatistik + 5,
@@ -208,7 +208,7 @@ export default function LaporanPage() {
         "Layanan",
         "Harga Final",
         "DP",
-        "Pelunasan",
+        "Bagian Pelunasan Studio",
         "Status",
       ]],
       body: dataLaporan.map((item, index) => [

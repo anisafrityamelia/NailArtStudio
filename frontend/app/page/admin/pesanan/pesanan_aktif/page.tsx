@@ -27,6 +27,7 @@ type LayananOption = {
 
 const formatStatus = (status: string) => {
   const statusMap: Record<string, string> = {
+    menunggu_pembayaran: "Menunggu Pembayaran",
     menunggu_konfirmasi: "Menunggu Konfirmasi",
     terjadwal: "Terjadwal",
     diproses: "Diproses",
@@ -49,7 +50,7 @@ const getRadioOptions = (
   }
 
   if (status === "Terjadwal") {
-    return ["Selesai", "Dibatalkan"];
+    return ["Diproses", "Selesai", "Dibatalkan"];
   }
 
   if (status === "Diproses") {
@@ -136,6 +137,7 @@ export default function PesananAktifPage() {
           (item: PesananApi, index: number) => ({
             no: index + 1,
             id_pesanan: item.id_pesanan,
+                        ringkasanPembayaran: item.ringkasan_pembayaran,
             kode: item.kode_pesanan,
             pelanggan: item.pengguna?.nama_pengguna || "-",
             layanan: item.layanan?.nama_layanan || "-",
@@ -202,7 +204,7 @@ export default function PesananAktifPage() {
               item.pembayaran?.nominal_pembayaran || "-",
 
             hargaFinal:
-              item.harga_final || "",
+              String(item.harga_final ?? ""),
 
             statusPembayaran:
               item.pembayaran?.status_verifikasi
@@ -316,7 +318,7 @@ export default function PesananAktifPage() {
         {/* Filter data */}
         <Filter_Pesanan
           layananOptions={layananOptions}
-          statusOptions={["Status", "Menunggu Konfirmasi", "Terjadwal", "Diproses", "Siap Diambil"]}
+          statusOptions={["Status", "Menunggu Pembayaran", "Menunggu Konfirmasi", "Terjadwal", "Diproses", "Siap Diambil"]}
           onFilterChange={(newFilter) =>
             setFilter((prev) => ({
               ...prev,
@@ -348,6 +350,9 @@ export default function PesananAktifPage() {
                   setSelectedPesanan(item);
                   setOpenModalEdit(true);
                 }}
+                aria-label={`Kelola pesanan ${item.kode}`}
+                disabled={!item.ringkasanPembayaran?.is_paid && item.ringkasanPembayaran?.provider !== "manual"}
+                title={!item.ringkasanPembayaran?.is_paid && item.ringkasanPembayaran?.provider !== "manual" ? "Menunggu DP berhasil" : "Kelola harga final dan status"}
                 className="flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded bg-gradient-to-r from-[#E45082] to-[#7D344B] px-1 py-0.5 text-[8px] text-white transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 cursor-pointer sm:gap-1 sm:px-2 sm:py-1 sm:text-sm shadow-soft-text"
               >
                 <Pencil size={12} className="sm:w-[15px] sm:h-[15px]" /> Edit
@@ -376,9 +381,6 @@ export default function PesananAktifPage() {
           selectedPesanan?.status,
           selectedPesanan?.layanan
         )}
-        isReadonlyHargaFinal={
-          selectedPesanan?.status !== "Menunggu Konfirmasi"
-        }
         onSubmit={async (payload) => {
           try {
             const payloadUpdate: {
@@ -390,7 +392,7 @@ export default function PesananAktifPage() {
               catatan_admin: payload.catatanAdmin,
             };
 
-            if (selectedPesanan?.status === "Menunggu Konfirmasi") {
+            if (payload.hargaFinal.trim() !== "") {
               payloadUpdate.harga_final = payload.hargaFinal;
             }
 
@@ -416,7 +418,8 @@ export default function PesananAktifPage() {
                       ? {
                           ...item,
                           status: statusBaru,
-                          hargaFinal: updatedData.harga_final || "",
+                          ringkasanPembayaran: updatedData.ringkasan_pembayaran,
+                          hargaFinal: String(updatedData.harga_final ?? ""),
                           tanggalVerifikasi:
                             updatedData.pembayaran?.tanggal_verifikasi
                               ? updatedData.pembayaran.tanggal_verifikasi.split(" ")[0]
@@ -439,7 +442,7 @@ export default function PesananAktifPage() {
 
             setOpenModalEdit(false);
           } catch (error) {
-            console.error("Gagal mengubah status pesanan:", error);
+            throw error;
           }
         }}
       />

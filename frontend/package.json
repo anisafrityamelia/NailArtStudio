@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:payments": "playwright test tests/payments.spec.ts tests/order-payments.spec.ts",
+    "test:e2e": "playwright test -c playwright.e2e.config.ts",
+    "test:e2e:headed": "playwright test -c playwright.e2e.config.ts --headed",
+    "test:e2e:ui": "playwright test -c playwright.e2e.config.ts --ui",
+    "test:e2e:report": "playwright show-report e2e-report --host 127.0.0.1"
   },
   "dependencies": {
     "flowbite": "^4.0.1",
@@ -19,6 +24,7 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

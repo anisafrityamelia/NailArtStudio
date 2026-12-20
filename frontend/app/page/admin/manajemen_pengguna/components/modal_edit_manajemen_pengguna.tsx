@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X, Eye, EyeOff } from "lucide-react";
+import "./modal_edit_pengguna.css";
 
 type DataPengguna = {
     id_pengguna: number;
@@ -80,15 +81,16 @@ export default function ModalEditManajemenPengguna({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
-            <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl">
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-4 shadow-soft-text">
+        <div role="dialog" aria-modal="true" aria-label="Edit Pengguna" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} className="edit-pengguna-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
+            <div className="edit-pengguna-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl">
+                <div className="edit-pengguna-header sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-4">
                     <h2 className="text-base font-semibold text-[#7D344B] sm:text-lg">
                         Edit Pengguna
                     </h2>
 
                     <button
                         type="button"
+                        aria-label="Tutup edit pengguna"
                         onClick={onClose}
                         className="cursor-pointer rounded-full p-1 text-[#7D344B] transition hover:bg-[#f8dfe8]"
                     >
@@ -97,6 +99,8 @@ export default function ModalEditManajemenPengguna({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4 px-5 py-5">
+                    <section className="edit-pengguna-section space-y-4 p-4">
+                    <h3 className="font-semibold text-[#7D344B]">Data Pengguna</h3>
                     <div className="flex flex-col gap-1">
                         <label className="text-xs font-semibold text-[#7D344B] sm:text-sm">
                             Nama
@@ -169,7 +173,8 @@ export default function ModalEditManajemenPengguna({
                         </div>
                     </div>
 
-                    <div className="rounded-md border border-[#dd98ad] bg-white/50 p-3 shadow-soft-text sm:p-4">
+                    </section>
+                    <section className="edit-pengguna-section p-4">
                         <div className="flex items-start justify-between gap-3">
                             <div>
                                 <p className="text-xs font-semibold text-[#7D344B] sm:text-sm">
@@ -205,6 +210,7 @@ export default function ModalEditManajemenPengguna({
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword((prev) => !prev)}
+                                    aria-label={showPassword ? "Sembunyikan kata sandi default" : "Tampilkan kata sandi default"}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#7D344B] transition hover:opacity-80"
                                 >
                                     {showPassword ? <Eye size={16} /> : <EyeOff size={16} />}
@@ -221,7 +227,7 @@ export default function ModalEditManajemenPengguna({
                                 Kata sandi default ini digunakan setelah admin menekan tombol reset.
                             </p>
                         </div>
-                    </div>        
+                    </section>
 
                     {!isPelanggan && (
                         <button

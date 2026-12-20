@@ -146,6 +146,8 @@ export default function Sidebar({
                     key={index}
                     type="button"
                     title={item.title}
+                    aria-label={item.title}
+                    aria-current={isActive ? "page" : undefined}
                     className={`flex w-full justify-center rounded-md px-2 py-2 font-medium transition ${isActive ? "bg-[#b85d7d]" : "hover:bg-[#c9859c]"}`}
                   >
                     <Icon size={16} className="shrink-0" />
@@ -169,6 +171,7 @@ export default function Sidebar({
                 >
                   {/* Tombol dropdown untuk menu yang punya submenu */}
                   <summary
+                    data-active={isActive ? "true" : undefined}
                     className={`flex cursor-pointer list-none items-center justify-between gap-2 rounded-md px-2 py-2 font-medium transition`}
                   >
                     <span className="flex min-w-0 items-center gap-2">
@@ -190,6 +193,7 @@ export default function Sidebar({
                           <Link
                             key={childIndex}
                             href={child.href}
+                            aria-current={isActive ? "page" : undefined}
                             onClick={onClose}
                             className={`block rounded-md px-3 py-2 transition ${isActive ? "bg-[#c9859c] text-white" : "hover:bg-[#c9859c]"}`}
                           >
@@ -210,6 +214,7 @@ export default function Sidebar({
               <Link
                 key={index}
                 href={item.href || "#"}
+                aria-current={isActive ? "page" : undefined}
                 onClick={onClose}
                 title={isCollapsed ? item.title : undefined}
                 className={`rounded-md px-2 py-2 transition ${isActive ? "bg-[#c9859c]" : "hover:bg-[#c9859c]"} ${isCollapsed ? "flex justify-center" : "flex items-start gap-2"}`}

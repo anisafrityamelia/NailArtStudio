@@ -1,0 +1,55 @@
+import { expect } from "@playwright/test";
+import { test } from "./fixtures";
+import { field, image, login, logout, PASSWORD, saveForm } from "./helpers";
+
+test("registrasi, edit profil, ubah sandi, lalu login menggunakan sandi baru", async ({ page }) => {
+  await page.goto("/auth/registrasi");
+  await page.getByPlaceholder("Masukkan Email Anda", { exact: true }).fill("registrasi@e2e.test");
+  await page.getByPlaceholder("Masukkan Nama Anda", { exact: true }).fill("Registrasi E2E");
+  await page.getByPlaceholder("Masukkan No WA (Aktif)", { exact: true }).fill("080000000000");
+  await page.getByPlaceholder("Minimal 6 Karakter", { exact: true }).fill(PASSWORD);
+  await page.getByPlaceholder("Konfirmasi Kata Sandi Anda", { exact: true }).fill("sandi-berbeda");
+  await page.getByRole("button", { name: "Buat Akun", exact: true }).click();
+  await expect(page.getByText("Kata sandi dan konfirmasi sandi tidak sama!", { exact: true })).toBeVisible();
+  await page.getByPlaceholder("Konfirmasi Kata Sandi Anda", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Buat Akun", exact: true }).click();
+  await expect(page).toHaveURL(/\/auth\/login/);
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("registrasi@e2e.test");
+  await page.getByRole("textbox", { name: "Kata Sandi", exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Dasbor Pelanggan", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.getByPlaceholder("Masukkan Nama Anda", { exact: true }).fill("Profil E2E Diedit");
+  await saveForm(page, "/pelanggan/profile");
+  await page.reload();
+  await expect(page.getByPlaceholder("Masukkan Nama Anda", { exact: true })).toHaveValue("Profil E2E Diedit");
+  const photoResponse = page.waitForResponse((response) => response.url().includes("/pelanggan/profile/foto") && response.request().method() === "POST");
+  await page.locator('input[type="file"]').setInputFiles(image);
+  const uploaded = await photoResponse;
+  expect(uploaded.ok()).toBeTruthy();
+  const photo = await page.request.get((await uploaded.json()).url_foto);
+  expect(photo.ok()).toBeTruthy();
+  expect(photo.headers()["content-type"]).toContain("image/");
+  await page.getByRole("button", { name: "Opsi lainnya", exact: true }).click();
+  await page.getByRole("button", { name: /ubah sandi/i }).click();
+  const modal = page.locator(".password-modal");
+  await field(modal, "Sandi Lama").fill(PASSWORD);
+  await field(modal, "Sandi Baru").fill("Sandi-Baru-E2E!");
+  await field(modal, "Konfirmasi Sandi Baru").fill("Sandi-Baru-E2E!");
+  await saveForm(page, "/change-password");
+  await expect(modal).toHaveCount(0);
+  await logout(page);
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("registrasi@e2e.test");
+  await page.getByRole("textbox", { name: "Kata Sandi", exact: true }).fill("Sandi-Baru-E2E!");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Dasbor Pelanggan", exact: true })).toBeVisible();
+  await logout(page);
+});
+
+test("pengunjung tanpa login diarahkan ke halaman login", async ({ page }) => {
+  await page.goto("/page/pelanggan/pesanan");
+  await expect(page).toHaveURL(/\/auth\/login/);
+  await login(page, "admin");
+  await page.goto("/page/pelanggan/pesanan");
+  await expect(page).toHaveURL(/\/auth\/login/);
+});

@@ -20,7 +20,7 @@ export default function CardStatistik({
       </p>
 
       {/* Keterangan */}
-      <p className="mt-2 text-xs sm:text-sm text-[#b17e8e]">{keterangan}</p>
+      <p className="mt-2 whitespace-pre-line text-xs sm:text-sm text-[#b17e8e]">{keterangan}</p>
     </div>
   );
 }

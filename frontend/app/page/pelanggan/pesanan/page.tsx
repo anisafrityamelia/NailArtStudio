@@ -65,6 +65,7 @@ export default function PesananSayaPage() {
                     (item: PesananApi, index: number) => ({
                         no: index + 1,
                         id_pesanan: item.id_pesanan,
+                        ringkasanPembayaran: item.ringkasan_pembayaran,
                         kode: item.kode_pesanan,
                         layanan: item.layanan?.nama_layanan || "-",
                         tanggal: item.tanggal_pesanan || "-",
@@ -127,7 +128,7 @@ export default function PesananSayaPage() {
                             item.pembayaran?.kode_pembayaran || "-",
 
                         hargaFinal:
-                            item.harga_final || "",
+                            String(item.harga_final ?? ""),
 
                         buktiTransfer:
                             item.pembayaran?.url_bukti_pembayaran || undefined,
@@ -192,7 +193,7 @@ export default function PesananSayaPage() {
                     data={filteredData}
                     renderActions={(item) => (
                     <div className="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-2">
-                        {item.status === "Menunggu Pembayaran" && (
+                        {item.status === "Menunggu Pembayaran" && !item.ringkasanPembayaran?.is_paid && item.ringkasanPembayaran?.provider !== "manual" && (
                         <button
                             type="button"
                             onClick={() =>

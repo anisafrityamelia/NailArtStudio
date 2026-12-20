@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Pesanan;
+use App\Models\User;
 
 class DasborAdminController extends Controller
 {
@@ -20,6 +20,7 @@ class DasborAdminController extends Controller
         $jumlahPelanggan = User::where('role', 'pelanggan')->count();
 
         $pesananAktif = Pesanan::whereIn('status', [
+            'menunggu_pembayaran',
             'menunggu_konfirmasi',
             'terjadwal',
             'diproses',

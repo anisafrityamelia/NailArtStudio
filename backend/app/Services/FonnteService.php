@@ -10,30 +10,31 @@ class FonnteService
     public static function sendMessage($target, $message)
     {
         try {
-            if (!$target) {
-                Log::warning('Fonnte gagal: nomor tujuan kosong');
+            if (! $target || ! config('services.fonnte.token')) {
+                Log::warning('Fonnte belum dikonfigurasi atau nomor tujuan kosong');
+
                 return false;
             }
 
             $target = self::formatNomor($target);
 
             $response = Http::withHeaders([
-                'Authorization' => env('FONNTE_TOKEN'),
-            ])->asForm()->post('https://api.fonnte.com/send', [
+                'Authorization' => config('services.fonnte.token'),
+            ])->connectTimeout(5)->timeout(10)->asForm()->post('https://api.fonnte.com/send', [
                 'target' => $target,
                 'message' => $message,
             ]);
 
             Log::info('Fonnte response', [
-                'target' => $target,
                 'status' => $response->status(),
-                'body' => $response->body(),
+                'accepted' => $response->json('status') === true,
             ]);
 
-            return $response->successful();
+            return $response->successful() && $response->json('status') === true;
 
         } catch (\Exception $e) {
-            Log::error('Fonnte error: ' . $e->getMessage());
+            Log::error('Fonnte error: '.$e->getMessage());
+
             return false;
         }
     }
@@ -43,7 +44,7 @@ class FonnteService
         $nomor = preg_replace('/[^0-9]/', '', $nomor);
 
         if (substr($nomor, 0, 1) === '0') {
-            $nomor = '62' . substr($nomor, 1);
+            $nomor = '62'.substr($nomor, 1);
         }
 
         return $nomor;

@@ -13,7 +13,7 @@ export default function TabelLaporan({ data }: TabelLaporanProps) {
           Detail Laporan Pendapatan
         </h2>
         <p className="mt-1 text-sm text-[#b17e8e]">
-          Tabel ini menampilkan transaksi detail sesuai filter dari tanggal, sampai tanggal, dan layanan.
+          Pesanan dengan DP terverifikasi dan pesanan selesai sesuai filter. Pelunasan studio merupakan perhitungan harga final dikurangi DP; penerimaannya belum dicatat.
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export default function TabelLaporan({ data }: TabelLaporanProps) {
                   DP
                 </th>
                 <th className="w-[12%] border border-[#c88ca1] px-2 py-2 sm:w-[12%] sm:px-3">
-                  Pelunasan
+                  Bagian Pelunasan Studio
                 </th>
                 <th className="w-[10%] border border-[#c88ca1] px-2 py-2 sm:w-[8%] sm:px-3">
                   Status

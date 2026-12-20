@@ -3,17 +3,22 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Pesanan;
+use App\Models\DetailEyelash;
+use App\Models\DetailLayananTambahan;
 use App\Models\DetailNailArt;
 use App\Models\DetailPressOn;
-use App\Models\DetailEyelash;
 use App\Models\DetailRemove;
-use App\Models\DetailLayananTambahan;
 use App\Models\Layanan;
+use App\Models\PengaturanBooking;
+use App\Models\Pesanan;
+use App\Services\FonnteService;
+use App\Services\SlotBookingService;
+use App\Support\RingkasanPembayaran;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
-use App\Services\FonnteService;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class PesananController extends Controller
 {
@@ -58,13 +63,13 @@ class PesananController extends Controller
 
             // generate kode pesanan
             $kodePesanan =
-                'ORD-' .
+                'ORD-'.
                 now()->format('YmdHis').
-                '-' .
+                '-'.
                 strtoupper(substr(uniqid(), -5));
 
             // simpan pesanan
-            $pesanan = Pesanan::create([
+            $pesanan = $this->buatPesanan([
                 'kode_pesanan' => $kodePesanan,
 
                 'id_pengguna' => $request->user()->id_pengguna,
@@ -98,13 +103,16 @@ class PesananController extends Controller
                 'data' => $pesanan->load([
                     'detailNailArt',
                     'layanan',
-                    'pengguna'
+                    'pengguna',
                 ]),
             ], 201);
 
         } catch (\Exception $e) {
 
             DB::rollBack();
+            if ($e instanceof ValidationException) {
+                throw $e;
+            }
 
             return response()->json([
                 'message' => 'Booking gagal',
@@ -179,10 +187,10 @@ class PesananController extends Controller
                 ->store('press-on/foto-jari', 'public');
 
             $kodePesanan =
-                'ORD-' .
+                'ORD-'.
                 now()->format('YmdHis');
 
-            $pesanan = Pesanan::create([
+            $pesanan = $this->buatPesanan([
                 'kode_pesanan' => $kodePesanan,
 
                 'id_pengguna' => $request->user()->id_pengguna,
@@ -218,12 +226,15 @@ class PesananController extends Controller
                 'data' => $pesanan->load([
                     'detailPressOn',
                     'layanan',
-                    'pengguna'
+                    'pengguna',
                 ]),
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($e instanceof ValidationException) {
+                throw $e;
+            }
 
             return response()->json([
                 'message' => 'Booking press on gagal',
@@ -257,10 +268,10 @@ class PesananController extends Controller
 
         try {
             $kodePesanan =
-                'ORD-' .
+                'ORD-'.
                 now()->format('YmdHis');
 
-            $pesanan = Pesanan::create([
+            $pesanan = $this->buatPesanan([
                 'kode_pesanan' => $kodePesanan,
 
                 'id_pengguna' => $request->user()->id_pengguna,
@@ -289,12 +300,15 @@ class PesananController extends Controller
                 'data' => $pesanan->load([
                     'detailEyelash',
                     'layanan',
-                    'pengguna'
+                    'pengguna',
                 ]),
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($e instanceof ValidationException) {
+                throw $e;
+            }
 
             return response()->json([
                 'message' => 'Booking eyelash gagal',
@@ -328,10 +342,10 @@ class PesananController extends Controller
 
         try {
             $kodePesanan =
-                'ORD-' .
+                'ORD-'.
                 now()->format('YmdHis');
 
-            $pesanan = Pesanan::create([
+            $pesanan = $this->buatPesanan([
                 'kode_pesanan' => $kodePesanan,
 
                 'id_pengguna' => $request->user()->id_pengguna,
@@ -360,12 +374,15 @@ class PesananController extends Controller
                 'data' => $pesanan->load([
                     'detailRemove',
                     'layanan',
-                    'pengguna'
+                    'pengguna',
                 ]),
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($e instanceof ValidationException) {
+                throw $e;
+            }
 
             return response()->json([
                 'message' => 'Booking remove gagal',
@@ -404,9 +421,9 @@ class PesananController extends Controller
         DB::beginTransaction();
 
         try {
-            $kodePesanan = 'ORD-' . now()->format('YmdHis');
+            $kodePesanan = 'ORD-'.now()->format('YmdHis');
 
-            $pesanan = Pesanan::create([
+            $pesanan = $this->buatPesanan([
                 'kode_pesanan' => $kodePesanan,
                 'id_pengguna' => $request->user()->id_pengguna,
                 'id_layanan' => $request->id_layanan,
@@ -430,12 +447,15 @@ class PesananController extends Controller
                 'data' => $pesanan->load([
                     'detailLayananTambahan',
                     'layanan',
-                    'pengguna'
+                    'pengguna',
                 ]),
             ], 201);
 
         } catch (\Exception $e) {
             DB::rollBack();
+            if ($e instanceof ValidationException) {
+                throw $e;
+            }
 
             return response()->json([
                 'message' => 'Booking layanan gagal',
@@ -467,13 +487,13 @@ class PesananController extends Controller
             'pembayaran',
             'ulasan',
         ])
-        ->where('id_pengguna', $user->id_pengguna)
-        ->orderBy('created_at', 'desc')
-        ->get(); // gunakan get(), bukan paginate()
+            ->where('id_pengguna', $user->id_pengguna)
+            ->orderBy('created_at', 'desc')
+            ->get(); // gunakan get(), bukan paginate()
 
         return response()->json([
             'message' => 'Daftar pesanan berhasil diambil',
-            'data' => $pesanan,
+            'data' => RingkasanPembayaran::attach($pesanan),
         ]);
     }
 
@@ -497,8 +517,8 @@ class PesananController extends Controller
             'detailLayananTambahan',
             'pembayaran',
         ])
-        ->whereIn('status', ['menunggu_konfirmasi', 'terjadwal', 'diproses', 'siap_diambil'])
-        ->orderByRaw("
+            ->whereIn('status', ['menunggu_pembayaran', 'menunggu_konfirmasi', 'terjadwal', 'diproses', 'siap_diambil'])
+            ->orderByRaw("
             CASE
                 WHEN status = 'menunggu_konfirmasi' THEN 1
                 WHEN status = 'terjadwal' THEN 2
@@ -507,88 +527,94 @@ class PesananController extends Controller
                 ELSE 5
             END
         ")
-        ->orderByRaw("COALESCE(tanggal_pesanan, '9999-12-31') ASC")
-        ->orderByRaw("COALESCE(jam_pesanan, '23:59:59') ASC")
-        ->orderBy('created_at', 'desc')
-        ->get();
+            ->orderByRaw("COALESCE(tanggal_pesanan, '9999-12-31') ASC")
+            ->orderByRaw("COALESCE(jam_pesanan, '23:59:59') ASC")
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json([
             'message' => 'Daftar pesanan aktif berhasil diambil',
-            'data' => $pesanan,
+            'data' => RingkasanPembayaran::attach($pesanan),
         ]);
     }
 
     /**
-     * Memperbarui status pesanan aktif.
-     *
-     * Endpoint ini digunakan oleh admin untuk mengubah status pesanan aktif,
-     * menambahkan catatan admin, serta mengisi harga final pesanan. Jika harga
-     * final diisi, sistem juga akan memverifikasi pembayaran DP dan mencatat
-     * waktu konfirmasi. Setelah status diperbarui, sistem akan mengirimkan
-     * notifikasi WhatsApp kepada pelanggan.
+     * Mengelola harga final dan pengerjaan setelah DP berhasil.
+     * Pembayaran Midtrans diverifikasi melalui webhook atau GET Status.
      */
     public function updateStatusAktif(Request $request, $id)
     {
-        $request->validate([
-            'status' => 'required|string',
-            'catatan_admin' => 'nullable|string',
-            'harga_final' => 'nullable',
-        ]);
-
-        $pesanan = Pesanan::with('pembayaran')->find($id);
-
-        if (! $pesanan) {
-            return response()->json([
-                'message' => 'Pesanan tidak ditemukan',
-            ], 404);
-        }
-
         $statusMap = [
+            'Menunggu Pembayaran' => 'menunggu_pembayaran',
+            'Menunggu Konfirmasi' => 'menunggu_konfirmasi',
             'Terjadwal' => 'terjadwal',
             'Diproses' => 'diproses',
             'Siap Diambil' => 'siap_diambil',
             'Dibatalkan' => 'dibatalkan',
             'Selesai' => 'selesai',
         ];
+        $request->validate([
+            'status' => ['required', 'string', Rule::in(array_merge(array_keys($statusMap), array_values($statusMap)))],
+            'catatan_admin' => ['nullable', 'string'],
+            'harga_final' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
+        ]);
+        [$pesanan, $statusChanged] = DB::transaction(function () use ($request, $id, $statusMap) {
+            $pesanan = Pesanan::whereKey($id)->lockForUpdate()->firstOrFail();
+            PengaturanBooking::query()->lockForUpdate()->first();
+            abort_if(in_array($pesanan->status, ['selesai', 'dibatalkan'], true), 409, 'Pesanan sudah masuk riwayat.');
+            $payment = $pesanan->pembayaran;
+            abort_if(! $payment || ($payment->payment_provider === 'midtrans' && $payment->status_verifikasi !== 'terverifikasi'),
+                409, 'DP harus berhasil sebelum harga final dan status pengerjaan dapat dikelola.');
 
-        $statusDatabase = $statusMap[$request->status] ?? $request->status;
+            $statusDatabase = $statusMap[$request->status] ?? $request->status;
+            $allowed = match ($pesanan->status) {
+                'menunggu_konfirmasi' => [$pesanan->tanggal_pesanan ? 'terjadwal' : 'diproses', 'dibatalkan'],
+                'terjadwal' => ['diproses', 'selesai', 'dibatalkan'],
+                'diproses' => $pesanan->tanggal_pesanan ? ['selesai', 'dibatalkan'] : ['siap_diambil', 'dibatalkan'],
+                'siap_diambil' => ['selesai', 'dibatalkan'],
+                default => [],
+            };
+            abort_unless($statusDatabase === $pesanan->status || in_array($statusDatabase, $allowed, true),
+                409, 'Perubahan status pesanan tidak sesuai alur pengerjaan.');
+            if ($statusDatabase === 'terjadwal' && $pesanan->status !== 'terjadwal') {
+                app(SlotBookingService::class)->assertAvailable($pesanan);
+            }
 
-        $dataUpdate = [
-            'status' => $statusDatabase,
-            'catatan_admin' => $request->catatan_admin,
-        ];
+            $finalPrice = $request->filled('harga_final') ? (int) $request->harga_final : $pesanan->harga_final;
+            if ($statusDatabase === 'selesai' && $finalPrice === null) {
+                throw ValidationException::withMessages(['harga_final' => 'Harga final wajib diisi sebelum pesanan diselesaikan.']);
+            }
+            $statusChanged = $pesanan->status !== $statusDatabase;
+            $updates = ['status' => $statusDatabase];
+            if ($request->exists('catatan_admin')) {
+                $updates['catatan_admin'] = $request->catatan_admin;
+            }
+            if ($request->filled('harga_final')) {
+                $updates['harga_final'] = $finalPrice;
+                $updates['tanggal_konfirmasi'] = $pesanan->tanggal_konfirmasi ?? now();
+                $updates['dikonfirmasi_oleh'] = $request->user()->id_pengguna;
+            }
+            $pesanan->update($updates);
 
-        if ($request->filled('harga_final')) {
-            $dataUpdate['harga_final'] = $request->harga_final;
-            $dataUpdate['tanggal_konfirmasi'] = now();
-            $dataUpdate['dikonfirmasi_oleh'] = $request->user()->id_pengguna;
+            // Pertahankan proses peninjauan bukti untuk pembayaran manual lama.
+            if ($payment->payment_provider === 'manual' && $request->filled('harga_final') && $statusDatabase !== 'dibatalkan') {
+                $payment->update([
+                    'status_verifikasi' => 'terverifikasi',
+                    'tanggal_verifikasi' => $payment->tanggal_verifikasi ?? Carbon::now(),
+                ]);
+            }
+            $pesanan->load(['pengguna', 'layanan', 'detailNailArt', 'detailPressOn', 'detailEyelash', 'detailRemove', 'detailLayananTambahan', 'pembayaran']);
+
+            return [$pesanan, $statusChanged];
+        });
+
+        if ($statusChanged) {
+            $this->kirimNotifikasiStatusPesanan($pesanan);
         }
-
-        $pesanan->update($dataUpdate);
-
-        if ($request->filled('harga_final') && $pesanan->pembayaran) {
-            $pesanan->pembayaran->update([
-                'status_verifikasi' => 'terverifikasi',
-                'tanggal_verifikasi' => Carbon::now(),
-            ]);
-        }
-
-        $pesanan->load(['pengguna', 'layanan']);
-
-        $this->kirimNotifikasiStatusPesanan($pesanan);
 
         return response()->json([
-            'message' => 'Status pesanan aktif berhasil diperbarui',
-            'data' => $pesanan->load([
-                'pengguna',
-                'layanan',
-                'detailNailArt',
-                'detailPressOn',
-                'detailEyelash',
-                'detailRemove',
-                'detailLayananTambahan',
-                'pembayaran',
-            ]),
+            'message' => 'Harga final dan status pesanan berhasil diperbarui.',
+            'data' => RingkasanPembayaran::attach($pesanan),
         ]);
     }
 
@@ -611,13 +637,13 @@ class PesananController extends Controller
             'detailLayananTambahan',
             'pembayaran',
         ])
-        ->whereIn('status', ['selesai', 'dibatalkan'])
-        ->orderBy('updated_at', 'desc')
-        ->get();
+            ->whereIn('status', ['selesai', 'dibatalkan'])
+            ->orderBy('updated_at', 'desc')
+            ->get();
 
         return response()->json([
             'message' => 'Daftar riwayat pesanan berhasil diambil',
-            'data' => $pesanan,
+            'data' => RingkasanPembayaran::attach($pesanan),
         ]);
     }
 
@@ -628,17 +654,18 @@ class PesananController extends Controller
      * Data yang ditampilkan mencakup informasi pengguna, layanan, serta detail
      * layanan sesuai jenis pesanan seperti Nail Art, Press On, Eyelash, atau Remove.
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
         $pesanan = Pesanan::with([
             'user',
+            'pembayaran',
             'layanan',
             'detailNailArt',
             'detailPressOn',
             'detailEyelash',
             'detailRemove',
             'detailLayananTambahan',
-        ])->find($id);
+        ])->where('id_pengguna', $request->user()->id_pengguna)->find($id);
 
         if (! $pesanan) {
             return response()->json([
@@ -648,8 +675,15 @@ class PesananController extends Controller
 
         return response()->json([
             'message' => 'Detail pesanan berhasil diambil',
-            'data' => $pesanan,
+            'data' => RingkasanPembayaran::attach($pesanan),
         ]);
+    }
+
+    private function buatPesanan(array $attributes): Pesanan
+    {
+        app(SlotBookingService::class)->assertAvailable(new Pesanan($attributes));
+
+        return Pesanan::create($attributes);
     }
 
     private function kirimNotifikasiStatusPesanan(Pesanan $pesanan): void
@@ -670,46 +704,46 @@ class PesananController extends Controller
             : '-';
 
         $hargaFinal = $pesanan->harga_final
-            ? 'Rp ' . number_format($pesanan->harga_final, 0, ',', '.')
+            ? 'Rp '.number_format($pesanan->harga_final, 0, ',', '.')
             : '-';
 
         if ($pesanan->status === 'terjadwal') {
             $pesan = "Halo {$namaPelanggan}, pesanan kamu sudah dikonfirmasi.\n\n"
-                . "Kode Pesanan: {$kodePesanan}\n"
-                . "Layanan: {$namaLayanan}\n"
-                . "Tanggal: {$tanggal}\n"
-                . "Jam: {$jam}\n"
-                . "Total Harga: {$hargaFinal}\n\n"
-                . "Silakan datang sesuai jadwal ya. Terima kasih.";
+                ."Kode Pesanan: {$kodePesanan}\n"
+                ."Layanan: {$namaLayanan}\n"
+                ."Tanggal: {$tanggal}\n"
+                ."Jam: {$jam}\n"
+                ."Total Harga: {$hargaFinal}\n\n"
+                .'Silakan datang sesuai jadwal ya. Terima kasih.';
 
             $fonnte->sendMessage($nomorPelanggan, $pesan);
         }
 
         if ($pesanan->status === 'diproses') {
             $pesan = "Halo {$namaPelanggan}, pesanan kamu sedang diproses.\n\n"
-                . "Kode Pesanan: {$kodePesanan}\n"
-                . "Layanan: {$namaLayanan}\n"
-                . "Total Harga: {$hargaFinal}\n\n"
-                . "Kami akan mengabari lagi jika ada update berikutnya.";
+                ."Kode Pesanan: {$kodePesanan}\n"
+                ."Layanan: {$namaLayanan}\n"
+                ."Total Harga: {$hargaFinal}\n\n"
+                .'Kami akan mengabari lagi jika ada update berikutnya.';
 
             $fonnte->sendMessage($nomorPelanggan, $pesan);
         }
 
         if ($pesanan->status === 'siap_diambil') {
             $pesan = "Halo {$namaPelanggan}, pesanan kamu sudah siap diambil.\n\n"
-                . "Kode Pesanan: {$kodePesanan}\n"
-                . "Layanan: {$namaLayanan}\n"
-                . "Total Harga: {$hargaFinal}\n\n"
-                . "Silakan ambil pesanan kamu di studio ya.";
+                ."Kode Pesanan: {$kodePesanan}\n"
+                ."Layanan: {$namaLayanan}\n"
+                ."Total Harga: {$hargaFinal}\n\n"
+                .'Silakan ambil pesanan kamu di studio ya.';
 
             $fonnte->sendMessage($nomorPelanggan, $pesan);
         }
 
         if ($pesanan->status === 'selesai') {
             $pesan = "Halo {$namaPelanggan}, pesanan kamu sudah selesai.\n\n"
-                . "Kode Pesanan: {$kodePesanan}\n"
-                . "Layanan: {$namaLayanan}\n\n"
-                . "Terima kasih sudah melakukan pemesanan di Alia Oye Studio.";
+                ."Kode Pesanan: {$kodePesanan}\n"
+                ."Layanan: {$namaLayanan}\n\n"
+                .'Terima kasih sudah melakukan pemesanan di Alia Oye Studio.';
 
             $fonnte->sendMessage($nomorPelanggan, $pesan);
         }
@@ -717,13 +751,13 @@ class PesananController extends Controller
         if ($pesanan->status === 'dibatalkan') {
             $catatanAdmin = $pesanan->catatan_admin
                 ? "\nCatatan: {$pesanan->catatan_admin}"
-                : "";
+                : '';
 
             $pesan = "Halo {$namaPelanggan}, mohon maaf pesanan kamu dibatalkan.\n\n"
-                . "Kode Pesanan: {$kodePesanan}\n"
-                . "Layanan: {$namaLayanan}"
-                . $catatanAdmin . "\n\n"
-                . "Silakan hubungi admin untuk informasi lebih lanjut.";
+                ."Kode Pesanan: {$kodePesanan}\n"
+                ."Layanan: {$namaLayanan}"
+                .$catatanAdmin."\n\n"
+                .'Silakan hubungi admin untuk informasi lebih lanjut.';
 
             $fonnte->sendMessage($nomorPelanggan, $pesan);
         }
