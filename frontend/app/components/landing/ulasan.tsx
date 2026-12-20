@@ -95,7 +95,7 @@ export default function Ulasan() {
             delay={0.3}
             className="mx-auto grid w-fit grid-cols-4 gap-4 max-md:w-full max-md:grid-cols-2 max-md:gap-3 max-md:px-4"
           >
-            {ulasanTampil.map((ulasan, index) => {
+            {ulasanTampil.map((ulasan) => {
               const namaPelanggan =
                 ulasan.nama_pelanggan || "pelanggan alia oye";
 

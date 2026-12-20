@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 
 type GambarLayanan = {
@@ -128,7 +128,27 @@ export default function ModalEditLayanan({
     }).format(harga);
   };
 
-  useEffect(() => {
+  function resetFormKategori() {
+    setIsFormKategoriOpen(false);
+    setModeKategori("tambah");
+    setKategoriEdit(null);
+    setNamaKategori("");
+    setDeskripsiKategori("");
+    setEstimasiHargaKategori("");
+    setUrutanKategori("");
+    setStatusKategori("aktif");
+    setFileGambarKategori(null);
+    setPreviewGambarKategori("");
+    setErrorNamaKategori("");
+    setErrorEstimasiHarga("");
+  }
+
+  const [wasOpen, setWasOpen] = useState(false);
+  const [previousData, setPreviousData] = useState(data);
+  if (wasOpen !== isOpen || previousData !== data) {
+    setWasOpen(isOpen);
+    setPreviousData(data);
+
     if (isOpen && data) {
       setLayanan(data.layanan);
       setKategoriLayanan(data.kategori_layanan);
@@ -155,24 +175,9 @@ export default function ModalEditLayanan({
       setKategoriHarga(data.kategoriHarga || []);
       resetFormKategori();
     }
-  }, [isOpen, data]);
+  }
 
   if (!isOpen || !data) return null;
-
-  function resetFormKategori() {
-    setIsFormKategoriOpen(false);
-    setModeKategori("tambah");
-    setKategoriEdit(null);
-    setNamaKategori("");
-    setDeskripsiKategori("");
-    setEstimasiHargaKategori("");
-    setUrutanKategori("");
-    setStatusKategori("aktif");
-    setFileGambarKategori(null);
-    setPreviewGambarKategori("");
-    setErrorNamaKategori("");
-    setErrorEstimasiHarga("");
-  }
 
   const handleChangeFile = (
     e: React.ChangeEvent<HTMLInputElement>,

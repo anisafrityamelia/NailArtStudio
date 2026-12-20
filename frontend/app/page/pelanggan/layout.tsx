@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/app/components/pelanggan/navbar";
 import Sidebar from "@/app/components/pelanggan/sidebar";
@@ -13,9 +13,11 @@ export default function PelangganLayout({ children }: { children: ReactNode }) {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
     // Menutup sidebar mobile otomatis saat pindah halaman
-    useEffect(() => {
-        setIsSidebarOpen(false);
-    }, [pathname]);
+    const [previousPath, setPreviousPath] = useState(pathname);
+  if (previousPath !== pathname) {
+    setPreviousPath(pathname);
+    setIsSidebarOpen(false);
+  }
 
     return (
         // Kerangka utama halaman pelanggan

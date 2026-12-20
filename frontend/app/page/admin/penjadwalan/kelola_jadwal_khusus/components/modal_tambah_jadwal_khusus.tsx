@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 type PropsModalTambahJadwalKhusus = {
@@ -34,7 +34,10 @@ export default function ModalTambahJadwalKhusus({
     const [jamTutup, setJamTutup] = useState("");
     const [catatan, setCatatan] = useState("");
 
-    useEffect(() => {
+    const [wasOpen, setWasOpen] = useState(false);
+    if (wasOpen !== isOpen) {
+        setWasOpen(isOpen);
+
         if (isOpen) {
             setTanggal("");
             setStatus("Buka");
@@ -42,14 +45,15 @@ export default function ModalTambahJadwalKhusus({
             setJamTutup("");
             setCatatan("");
         }
-    }, [isOpen]);
+    }
 
-    useEffect(() => {
-        if (status === "Tutup") {
+    function changeStatus(nextStatus: string) {
+        setStatus(nextStatus);
+        if (nextStatus === "Tutup") {
             setJamBuka("");
             setJamTutup("");
         }
-    }, [status]);
+    }
 
     if (!isOpen) return null;
 
@@ -116,7 +120,7 @@ export default function ModalTambahJadwalKhusus({
                                     name="status"
                                     value="Buka"
                                     checked={status === "Buka"}
-                                    onChange={(e) => setStatus(e.target.value)}
+                                    onChange={(e) => changeStatus(e.target.value)}
                                     className="h-4 w-4 cursor-pointer accent-[#7D344B]"
                                 />
                                 <span>Buka</span>
@@ -127,7 +131,7 @@ export default function ModalTambahJadwalKhusus({
                                     name="status"
                                     value="Tutup"
                                     checked={status === "Tutup"}
-                                    onChange={(e) => setStatus(e.target.value)}
+                                    onChange={(e) => changeStatus(e.target.value)}
                                     className="h-4 w-4 cursor-pointer accent-[#7D344B]"
                                 />
                                 <span>Tutup</span>

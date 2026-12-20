@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 type PropsModalTambahKapasitasKhusus = {
@@ -26,13 +26,16 @@ export default function ModalTambahKapasitasKhusus({
   const [jumlahKaryawan, setJumlahKaryawan] = useState("");
   const [catatan, setCatatan] = useState("");
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(false);
+  if (wasOpen !== isOpen) {
+    setWasOpen(isOpen);
+
     if (isOpen) {
       setTanggal("");
       setJumlahKaryawan("");
       setCatatan("");
     }
-  }, [isOpen]);
+  }
 
   if (!isOpen) return null;
 

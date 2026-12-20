@@ -127,8 +127,6 @@ export default function Layanan() {
     fetchLayanan();
   }, []);
 
-  const maxIndex = Math.max(daftarLayanan.length - jumlahTampil, 0);
-  const indexTervalidasi = Math.min(indexAktif, maxIndex);
 
   useEffect(() => {
     const cekUkuranLayar = () => {

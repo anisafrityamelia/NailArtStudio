@@ -190,7 +190,7 @@ export default function LaporanPage() {
       },
     });
 
-    const afterStatistik = (doc as any).lastAutoTable.finalY + 10;
+    const afterStatistik = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 10;
 
     // Judul Data Pesanan
     doc.setFont("helvetica", "bold");
@@ -248,7 +248,7 @@ export default function LaporanPage() {
       },
     });
 
-    const afterPesanan = (doc as any).lastAutoTable.finalY + 10;
+    const afterPesanan = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 10;
 
     // Judul Layanan Terlaris
     doc.setFont("helvetica", "bold");

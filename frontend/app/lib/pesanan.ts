@@ -393,8 +393,8 @@ export const getNotifikasiAdminNavbar = async (): Promise<NotifikasiNavbar[]> =>
   const pesanan = await getPesananAktifAdmin();
 
   return pesanan
-    .filter((item: any) => item.status === "menunggu_konfirmasi")
-    .map((item: any) => ({
+    .filter((item: PesananApi) => item.status === "menunggu_konfirmasi")
+    .map((item: PesananApi) => ({
       id: item.id_pesanan,
       judul: "Pesanan baru masuk",
       deskripsi: `${item.kode_pesanan} - ${item.pengguna?.nama_pengguna || "Pelanggan"}`,
@@ -407,15 +407,51 @@ export const getNotifikasiPelangganNavbar = async (): Promise<NotifikasiNavbar[]
   const pesanan = await getPesananSaya();
 
   return pesanan
-    .filter((item: any) =>
+    .filter((item: PesananApi) =>
       ["menunggu_konfirmasi", "terjadwal", "diproses", "siap_diambil", "selesai", "dibatalkan"].includes(item.status)
     )
     .slice(0, 5)
-    .map((item: any) => ({
+    .map((item: PesananApi) => ({
       id: item.id_pesanan,
       judul: "Update status pesanan",
       deskripsi: `${item.kode_pesanan} - ${labelStatusPesanan(item.status)}`,
       status: labelStatusPesanan(item.status),
       href: "/page/pelanggan/pesanan",
     }));
+};
+export type PesananApi = {
+  id_pesanan: number;
+  kode_pesanan: string;
+  status: string;
+  tanggal_pesanan: string;
+  jam_pesanan: string;
+  harga_final?: string;
+  catatan_admin?: string;
+  pengguna?: { nama_pengguna: string };
+  user?: { nama_pengguna: string };
+  layanan?: { nama_layanan: string; kategori_layanan: string };
+  detail_nail_art?: { bagian_kuku: string; layanan_tambahan?: string; url_gambar_inspo?: string; catatan?: string };
+  detail_press_on?: {
+    metode_pengambilan: string;
+    shape_kuku: string;
+    alamat_pengiriman?: string;
+    url_gambar_inspo?: string;
+    url_foto_jari_kanan?: string;
+    url_foto_jari_kiri?: string;
+    url_foto_jempol_kanan?: string;
+    url_foto_jempol_kiri?: string;
+    catatan?: string;
+  };
+  detail_remove?: { bagian_kuku: string; catatan?: string };
+  detail_eyelash?: { jenis_lash: string; catatan?: string };
+  detail_layanan_tambahan?: { area_waxing?: string; catatan?: string };
+  pembayaran?: {
+    kode_pembayaran: string;
+    nominal_pembayaran: string;
+    status_verifikasi: string;
+    tanggal_pembayaran: string;
+    tanggal_verifikasi?: string;
+    url_bukti_pembayaran?: string;
+  };
+  ulasan?: { id_ulasan: number; rating: string; ulasan: string; url_gambar_ulasan?: string };
 };

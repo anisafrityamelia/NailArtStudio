@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X, Eye, EyeOff } from "lucide-react";
 
 type DataPengguna = {
@@ -43,7 +43,12 @@ export default function ModalEditManajemenPengguna({
     const [isPasswordReset, setIsPasswordReset] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
-    useEffect(() => {
+    const [wasOpen, setWasOpen] = useState(false);
+    const [previousData, setPreviousData] = useState(data);
+    if (wasOpen !== isOpen || previousData !== data) {
+        setWasOpen(isOpen);
+        setPreviousData(data);
+
         if (isOpen && data) {
             setNama(data.nama);
             setEmail(data.email);
@@ -52,7 +57,7 @@ export default function ModalEditManajemenPengguna({
             setIsPasswordReset(false);
             setShowPassword(false);
         }
-    }, [isOpen, data]);
+    }
 
     if (!isOpen || !data) return null;
 

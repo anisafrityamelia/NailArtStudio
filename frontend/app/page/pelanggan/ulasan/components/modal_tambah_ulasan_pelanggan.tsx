@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Star, X } from "lucide-react";
 import type { Baris_Ulasan_Pelanggan } from "./tabel_ulasan";
 
@@ -29,13 +29,16 @@ export default function ModalTambahUlasanPelanggan({
   const [ulasan, setUlasan] = useState("");
   const [gambar, setGambar] = useState<File | null>(null);
 
-   useEffect(() => {
+   const [wasOpen, setWasOpen] = useState(false);
+   if (wasOpen !== isOpen) {
+      setWasOpen(isOpen);
+
     if (isOpen) {
       setRating(0);
       setUlasan("");
       setGambar(null);
     }
-  }, [isOpen]);
+   }
 
   if (!isOpen || !data) return null;
 

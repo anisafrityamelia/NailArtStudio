@@ -1,5 +1,7 @@
 "use client";
 
+import type { BerandaApi } from "@/app/lib/beranda";
+
 import { useEffect, useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import {
@@ -16,7 +18,7 @@ type Item_Galeri = {
 };
 
 type Props = {
-  dataBeranda: any;
+  dataBeranda: BerandaApi | null;
   onRefresh: () => Promise<void>;
 };
 
@@ -31,7 +33,7 @@ export default function Card_Galeri_Beranda({ dataBeranda, onRefresh }: Props) {
     return Array.from({ length: 8 }, (_, index) => {
       const urutan = index + 1;
       const item = galeriDatabase.find(
-        (galeri: any) => Number(galeri.urutan_tampil) === urutan
+        (galeri) => Number(galeri.urutan_tampil) === urutan
       );
 
       return {

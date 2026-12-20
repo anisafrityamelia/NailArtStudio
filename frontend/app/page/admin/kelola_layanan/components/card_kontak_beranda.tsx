@@ -1,11 +1,13 @@
 "use client";
 
+import type { BerandaApi } from "@/app/lib/beranda";
+
 import { useEffect, useState } from "react";
 import { Pencil } from "lucide-react";
 import { updateBerandaAdmin } from "@/app/lib/beranda";
 
 type Props = {
-  dataBeranda: any;
+  dataBeranda: BerandaApi | null;
   onRefresh: () => Promise<void>;
 };
 

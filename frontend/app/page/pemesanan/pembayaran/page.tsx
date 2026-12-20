@@ -1,5 +1,7 @@
 "use client";
 
+import type { PesananApi } from "@/app/lib/pesanan";
+
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -17,7 +19,7 @@ export default function PembayaranUniversal() {
   const searchParams = useSearchParams();
   const idPesanan = searchParams.get("id");
 
-  const [pesanan, setPesanan] = useState<any>(null);
+  const [pesanan, setPesanan] = useState<PesananApi | null>(null);
   const [buktiPembayaran, setBuktiPembayaran] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadingPesanan, setLoadingPesanan] = useState(true);
@@ -34,8 +36,8 @@ export default function PembayaranUniversal() {
       try {
         const data = await getDetailPesanan(idPesanan);
         setPesanan(data);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Permintaan gagal.");
       } finally {
         setLoadingPesanan(false);
       }
@@ -68,8 +70,8 @@ export default function PembayaranUniversal() {
       await uploadPembayaran(formData);
 
       router.push("/page/pemesanan/notif_berhasil");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Permintaan gagal.");
     } finally {
       setLoading(false);
     }

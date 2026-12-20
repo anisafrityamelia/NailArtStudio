@@ -1,5 +1,7 @@
 "use client";
 
+import type { PesananApi } from "@/app/lib/pesanan";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import "./ulasan.css";
@@ -33,7 +35,7 @@ export default function UlasanPage() {
       const result = await getUlasanSaya();
 
       const mappedData: Baris_Ulasan_Pelanggan[] = result.map(
-        (item: any, index: number) => ({
+        (item: PesananApi, index: number) => ({
           no: index + 1,
           id_pesanan: item.id_pesanan,
           id_ulasan: item.ulasan?.id_ulasan || null,
@@ -47,8 +49,8 @@ export default function UlasanPage() {
       );
 
       setData(mappedData);
-    } catch (err: any) {
-      setError(err.message || "Gagal memuat data ulasan");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "Gagal memuat data ulasan");
     } finally {
       setLoading(false);
     }

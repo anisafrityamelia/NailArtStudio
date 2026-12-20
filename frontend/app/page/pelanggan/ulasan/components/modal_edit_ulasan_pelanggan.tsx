@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Star, X } from "lucide-react";
 import type { Baris_Ulasan_Pelanggan } from "./tabel_ulasan";
 
@@ -27,25 +27,27 @@ export default function ModalEditUlasanPelanggan({
 }: PropsModalEditUlasanPelanggan) {
   const [rating, setRating] = useState(0);
   const [ulasan, setUlasan] = useState("");
-  const [gambar, setGambar] = useState("");
   const [fileGambar, setFileGambar] = useState<File | null>(null);
   const [previewGambar, setPreviewGambar] = useState("");
 
-   useEffect(() => {
+   const [wasOpen, setWasOpen] = useState(false);
+   const [previousData, setPreviousData] = useState(data);
+   if (wasOpen !== isOpen || previousData !== data) {
+      setWasOpen(isOpen);
+      setPreviousData(data);
+
     if (isOpen && data) {
       setRating(Number(data.rating) > 0 ? Number(data.rating) : 0);
       setUlasan(data.ulasan && data.ulasan !== "-" ? data.ulasan : "");
-      setGambar(data.gambar || "");
       setFileGambar(null);
       setPreviewGambar(data.gambar || "");
     } else {
       setRating(0);
       setUlasan("");
-      setGambar("");
       setFileGambar(null);
       setPreviewGambar("");
     }
-  }, [isOpen, data]);
+   }
 
   if (!isOpen || !data) return null;
 
@@ -54,7 +56,6 @@ export default function ModalEditUlasanPelanggan({
     if (!file) return;
 
     setFileGambar(file);
-    setGambar(file.name);
 
     const imageUrl = URL.createObjectURL(file);
     setPreviewGambar(imageUrl);

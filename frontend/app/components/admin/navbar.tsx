@@ -1,5 +1,7 @@
 "use client";
 
+import { useStoredUser } from "@/app/lib/useStoredUser";
+
 import { useEffect, useRef, useState } from "react";
 import { Bell, KeyRound, LogOut, Menu, MoreVertical } from "lucide-react";
 import "../pelanggan/navbar.css";
@@ -7,7 +9,6 @@ import ModalGantiPassword from "@/app/components/ui/modal-ganti-password";
 import Image from "next/image";
 import Link from "next/link";
 import { logout } from "@/app/lib/auth";
-import { getUser } from "@/app/lib/auth";
 import { getNotifikasiAdminNavbar, type NotifikasiNavbar } from "@/app/lib/pesanan";
 
 type NavbarProps = {
@@ -18,20 +19,14 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
   // Mengatur buka tutup dropdown dari ikon titik tiga
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-  const [userName, setUserName] = useState("");
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [notifikasi, setNotifikasi] = useState<NotifikasiNavbar[]>([]);
   const [notifSudahDilihat, setNotifSudahDilihat] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const user = getUser();
-
-    if (user) {
-      setUserName(user.nama_pengguna);
-    }
-  }, []);
+  const user = useStoredUser();
+  const userName = user?.nama_pengguna || "";
 
   useEffect(() => {
     const fetchNotifikasi = async () => {

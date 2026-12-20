@@ -1,5 +1,7 @@
 "use client";
 
+import type { PesananApi } from "@/app/lib/pesanan";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, CreditCard  } from "lucide-react";
@@ -60,7 +62,7 @@ export default function PesananSayaPage() {
                 const result = await getPesananSaya();
 
                 const mappedData: DetailPesananPelanggan[] = result.map(
-                    (item: any, index: number) => ({
+                    (item: PesananApi, index: number) => ({
                         no: index + 1,
                         id_pesanan: item.id_pesanan,
                         kode: item.kode_pesanan,
@@ -135,8 +137,8 @@ export default function PesananSayaPage() {
                 );
 
                 setDataPesanan(mappedData);
-            } catch (err: any) {
-                setError(err.message || "Gagal memuat data pesanan");
+            } catch (err) {
+                setError(err instanceof Error && err.message ? err.message : "Gagal memuat data pesanan");
             } finally {
                 setLoading(false);
             }

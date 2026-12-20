@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 type DataPesanan = {
@@ -72,7 +72,12 @@ export default function ModalUbahStatusPesanan({
   const [catatanAdmin, setCatatanAdmin] = useState("");
   const [errorStatus, setErrorStatus] = useState("");
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(false);
+  const [previousData, setPreviousData] = useState(data);
+  if (wasOpen !== isOpen || previousData !== data) {
+    setWasOpen(isOpen);
+    setPreviousData(data);
+
     if (isOpen) {
       setHargaFinal(String(data?.hargaFinal ?? ""));
       setStatusPesanan(data?.status ?? "");
@@ -80,7 +85,7 @@ export default function ModalUbahStatusPesanan({
       setCatatanAdmin(data?.catatanAdmin === "-" ? "" : data?.catatanAdmin ?? "");
       setErrorStatus("");
     }
-  }, [isOpen, data]);
+  }
 
   if (!isOpen) return null;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/app/components/admin/navbar";
 import Sidebar from "@/app/components/admin/sidebar";
@@ -13,9 +13,11 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Menutup sidebar mobile otomatis saat pindah halaman
-  useEffect(() => {
+  const [previousPath, setPreviousPath] = useState(pathname);
+  if (previousPath !== pathname) {
+    setPreviousPath(pathname);
     setIsSidebarOpen(false);
-  }, [pathname]);
+  }
 
   return (
     // Kerangka utama halaman admin

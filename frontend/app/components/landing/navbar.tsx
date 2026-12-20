@@ -1,5 +1,7 @@
 "use client";
 
+import { useStoredUser } from "@/app/lib/useStoredUser";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,10 +19,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuAkunOpen, setIsMenuAkunOpen] = useState(false);
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-  const [isUserLogin, setIsUserLogin] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [userName, setUserName] = useState("");
-  const [fotoProfil, setFotoProfil] = useState("");
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [notifikasi, setNotifikasi] = useState<NotifikasiNavbar[]>([]);
   const [notifSudahDilihat, setNotifSudahDilihat] = useState(false);
@@ -36,20 +34,12 @@ export default function Navbar() {
     { label: "Kontak", href: "#kontak" },
   ];
 
-  useEffect(() => {
-    const user = getUser();
-
-    if (user) {
-      setIsUserLogin(true);
-      setUserName(user.nama_pengguna || "");
-      setFotoProfil(user.url_profil_foto || "");
-
-      const roleUser =
-        user.role || user.peran || user.tipe_pengguna || user.level || "";
-
-      setIsAdmin(roleUser.toLowerCase() === "admin");
-    }
-  }, []);
+  const user = useStoredUser();
+  const userName = user?.nama_pengguna || "";
+  const fotoProfil = user?.url_profil_foto || "";
+  const isUserLogin = Boolean(user);
+  const role = user?.role || user?.peran || user?.tipe_pengguna || user?.level || "";
+  const isAdmin = role.toLowerCase() === "admin";
 
   useEffect(() => {
     const fetchNotifikasi = async () => {

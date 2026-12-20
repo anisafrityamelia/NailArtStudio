@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 type DataKapasitasKhusus = {
@@ -37,13 +37,18 @@ export default function ModalEditKapasitasKhusus({
     const [jumlahKaryawan, setJumlahKaryawan] = useState("");
     const [catatan, setCatatan] = useState("");
 
-    useEffect(() => {
+    const [wasOpen, setWasOpen] = useState(false);
+    const [previousData, setPreviousData] = useState(data);
+    if (wasOpen !== isOpen || previousData !== data) {
+        setWasOpen(isOpen);
+        setPreviousData(data);
+
         if (isOpen && data) {
             setTanggal(data.tanggal);
             setJumlahKaryawan(data.jumlahKaryawan.toString());
             setCatatan(data.catatan);
         }
-    }, [isOpen, data]);
+    }
 
     if (!isOpen || !data) return null;
 

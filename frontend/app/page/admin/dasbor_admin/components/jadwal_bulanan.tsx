@@ -114,7 +114,7 @@ export default function Jadwal_Bulanan({
                             <ul className="mt-2 space-y-1.5">
                                 {grup_per_tanggal[tanggal]
                                     .sort((a, b) => (a.jam || "").localeCompare(b.jam || ""))
-                                    .map((item, index) => (
+                                    .map((item) => (
                                         <li
                                             key={item.kode}
                                             className="flex items-start gap-2 text-[12px] text-[#b06d82] sm:text-[13px]"

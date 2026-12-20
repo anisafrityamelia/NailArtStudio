@@ -57,7 +57,7 @@ export default function ManajemenPenggunaPage() {
             }
 
             const mappedData: Baris_Manajemen_Pengguna[] = result.data.map(
-                (item: any, index: number) => ({
+                (item: { id_pengguna: number; nama_pengguna: string; email: string; no_hp: string; role: string }, index: number) => ({
                     id_pengguna: item.id_pengguna,
                     no: index + 1,
                     nama: item.nama_pengguna,
@@ -70,7 +70,7 @@ export default function ManajemenPenggunaPage() {
             setData(mappedData);
             const roles = Array.from(
                 new Set<string>(
-                    result.data.map((item: any) => item.role)
+                    result.data.map((item: { role: string }) => item.role)
                 )
             );
 

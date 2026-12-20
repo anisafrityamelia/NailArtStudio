@@ -1,5 +1,7 @@
 "use client";
 
+import type { BerandaApi } from "@/app/lib/beranda";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import "./kelola.css";
@@ -26,7 +28,7 @@ export default function KelolaLayananPage() {
     const [error, setError] = useState("");
     const [isModalEditOpen, setIsModalEditOpen] = useState(false);
     const [dataEdit, setDataEdit] = useState<Baris_Kelola_Layanan | null>(null);
-    const [dataBeranda, setDataBeranda] = useState<any>(null);
+    const [dataBeranda, setDataBeranda] = useState<BerandaApi | null>(null);
     const [loadingBeranda, setLoadingBeranda] = useState(true);
     async function fetchLayanan() {
         try {
@@ -49,7 +51,17 @@ export default function KelolaLayananPage() {
             }
 
             const mappedData: Baris_Kelola_Layanan[] = result.data.map(
-                (item: any, index: number) => ({
+                (item: {
+                    id_layanan: number;
+                    nama_layanan: string;
+                    kategori_layanan: Baris_Kelola_Layanan["kategori_layanan"];
+                    deskripsi_layanan: string;
+                    harga_dasar: Baris_Kelola_Layanan["estimasiHarga"];
+                    durasi_menit: number;
+                    gambar: Baris_Kelola_Layanan["gambar"];
+                    kategori_harga: Baris_Kelola_Layanan["kategoriHarga"];
+                    status_layanan: string;
+                }, index: number) => ({
                     id_layanan: item.id_layanan,
                     no: index + 1,
                     layanan: item.nama_layanan,

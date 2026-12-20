@@ -1,7 +1,7 @@
-import type { BarisLaporanType } from "./data_dummy";
+import type { BarisLaporan } from "@/app/lib/laporan";
 
 interface TabelLaporanProps {
-  data: BarisLaporanType[];
+  data: BarisLaporan[];
 }
 
 export default function TabelLaporan({ data }: TabelLaporanProps) {

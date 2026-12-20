@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 type DataJadwalKhusus = {
@@ -47,22 +47,28 @@ export default function ModalEditJadwalKhusus({
     const [jamTutup, setJamTutup] = useState("");
     const [catatan, setCatatan] = useState("");
 
-    useEffect(() => {
+    const [wasOpen, setWasOpen] = useState(false);
+    const [previousData, setPreviousData] = useState(data);
+    if (wasOpen !== isOpen || previousData !== data) {
+        setWasOpen(isOpen);
+        setPreviousData(data);
+
         if (isOpen && data) {
             setTanggal(data.tanggal);
             setStatus(data.status);
-            setJamBuka(data.jamBuka === "-" ? "" : data.jamBuka);
-            setJamTutup(data.jamTutup === "-" ? "" : data.jamTutup);
+            setJamBuka(data.status === "Tutup" || data.jamBuka === "-" ? "" : data.jamBuka);
+            setJamTutup(data.status === "Tutup" || data.jamTutup === "-" ? "" : data.jamTutup);
             setCatatan(data.catatan);
         }
-    }, [isOpen, data]);
+    }
 
-    useEffect(() => {
-        if (status === "Tutup") {
+    function changeStatus(nextStatus: string) {
+        setStatus(nextStatus);
+        if (nextStatus === "Tutup") {
             setJamBuka("");
             setJamTutup("");
         }
-    }, [status]);
+    }
 
     if (!isOpen || !data) return null;
 
@@ -130,7 +136,7 @@ export default function ModalEditJadwalKhusus({
                                     name="status"
                                     value="Buka"
                                     checked={status === "Buka"}
-                                    onChange={(e) => setStatus(e.target.value)}
+                                    onChange={(e) => changeStatus(e.target.value)}
                                     className="h-4 w-4 cursor-pointer accent-[#7D344B]"
                                 />
                                 <span>Buka</span>
@@ -141,7 +147,7 @@ export default function ModalEditJadwalKhusus({
                                     name="status"
                                     value="Tutup"
                                     checked={status === "Tutup"}
-                                    onChange={(e) => setStatus(e.target.value)}
+                                    onChange={(e) => changeStatus(e.target.value)}
                                     className="h-4 w-4 cursor-pointer accent-[#7D344B]"
                                 />
                                 <span>Tutup</span>

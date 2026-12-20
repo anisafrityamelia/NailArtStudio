@@ -122,3 +122,13 @@ export async function getBerandaLanding() {
 
   return result.data;
 }
+export type BerandaApi = {
+  galeri?: { id_galeri: number; urutan_tampil: number; path_gambar: string }[];
+  deskripsi?: string;
+  alamat_studio?: string;
+  jam_buka?: string;
+  akun_ig?: string;
+  akun_tiktok?: string;
+  no_wa?: string;
+  link_lokasi?: string;
+};

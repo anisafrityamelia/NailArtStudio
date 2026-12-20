@@ -1,5 +1,7 @@
 "use client";
 
+import type { PesananApi } from "@/app/lib/pesanan";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, Pencil } from "lucide-react";
@@ -131,7 +133,7 @@ export default function PesananAktifPage() {
         const result = await getPesananAktifAdmin();
 
         const mappedData: DetailPesanan[] = result.map(
-          (item: any, index: number) => ({
+          (item: PesananApi, index: number) => ({
             no: index + 1,
             id_pesanan: item.id_pesanan,
             kode: item.kode_pesanan,
@@ -230,8 +232,8 @@ export default function PesananAktifPage() {
         );
 
         setDataPesanan(mappedData);
-      } catch (err: any) {
-        setError(err.message || "Gagal memuat data pesanan aktif");
+      } catch (err) {
+        setError(err instanceof Error && err.message ? err.message : "Gagal memuat data pesanan aktif");
       } finally {
         setLoading(false);
       }

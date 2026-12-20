@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 
 export type PayloadTambahManajemenPengguna = {
@@ -26,14 +26,17 @@ export default function ModalTambahManajemenPengguna({
     const [noHP, setNoHP] = useState("");
     const [role, setRole] = useState("pelanggan");
 
-    useEffect(() => {
+    const [wasOpen, setWasOpen] = useState(false);
+    if (wasOpen !== isOpen) {
+        setWasOpen(isOpen);
+
         if (isOpen) {
             setNama("");
             setEmail("");
             setNoHP("");
             setRole("pelanggan");
         }
-    }, [isOpen]);
+    }
 
     if (!isOpen) return null;
 
