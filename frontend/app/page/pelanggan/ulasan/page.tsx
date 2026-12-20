@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "./ulasan.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Tabel_Ulasan, { type Baris_Ulasan_Pelanggan } from "./components/tabel_ulasan";
 import Modal_Hapus from "@/app/components/ui/modal_hapus";
@@ -128,7 +129,7 @@ export default function UlasanPage() {
 
   return (
     <>
-      <section>
+      <section className="ulasan-pelanggan">
         <Judul_Halaman title="Ulasan Saya" />
 
         {loading && (

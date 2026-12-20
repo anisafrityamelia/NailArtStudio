@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff, X } from "lucide-react";
+import "./modal-ganti-password.css";
 import API_BASE_URL from "@/app/lib/api";
 import { getToken } from "@/app/lib/auth";
 
@@ -91,7 +92,7 @@ export default function ModalGantiPassword({ isOpen, onClose }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
+    <div className="password-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       {/* Overlay */}
       <div
         className="absolute inset-0"
@@ -99,7 +100,7 @@ export default function ModalGantiPassword({ isOpen, onClose }: Props) {
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-md rounded-lg bg-[#ffecf2] p-6 shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text">
+      <div className="password-modal-card relative w-full max-w-md rounded-lg bg-[#ffecf2] p-6 shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text">
         {/* Header */}
         <div className="mb-5 flex items-center justify-between border-b border-[#dd98ad] pb-3">
           <h2 className="text-xl font-semibold text-[#7d344b]">Ubah Sandi</h2>

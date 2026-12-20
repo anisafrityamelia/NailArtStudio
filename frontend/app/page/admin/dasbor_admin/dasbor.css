@@ -1,0 +1,30 @@
+﻿.admin-dashboard .admin-glass-panel, .admin-dashboard .admin-calendar-modal {
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,250,.72), rgba(255,235,239,.5));
+  box-shadow: inset 2px 2px 3px rgba(255,255,255,.9), inset -2px -2px 4px rgba(151,99,104,.1), 0 12px 32px rgba(91,39,57,.13);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.admin-dashboard select {
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 10px;
+  background: rgba(255,255,255,.52);
+  box-shadow: inset 2px 3px 7px rgba(160,108,117,.14), 0 1px 0 rgba(255,255,255,.8);
+}
+.admin-dashboard .admin-calendar-grid { border-color: rgba(192,135,152,.5); }
+.admin-dashboard .admin-calendar-grid > div:first-child > div { background: rgba(205,130,151,.55); border-color: rgba(192,135,152,.5); }
+.admin-dashboard .admin-calendar-grid > div:nth-child(2), .admin-dashboard .admin-calendar-grid > div:nth-child(2) > div { border-color: rgba(192,135,152,.4); }
+.admin-dashboard .admin-calendar-grid > div:nth-child(2) > div { background: rgba(255,255,255,.38); }
+.admin-dashboard button:focus-visible, .admin-dashboard select:focus-visible { outline: 3px solid #8d3d56; outline-offset: 2px; }
+.admin-calendar .admin-calendar-controls > div { border: 1px solid rgba(255,255,255,.8); border-radius: 10px; background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(235,184,196,.55)); box-shadow: inset 1px 1px 2px rgba(255,255,255,.85), 0 4px 10px rgba(91,39,57,.1); }
+.admin-calendar .admin-calendar-controls button { border: 1px solid rgba(255,255,255,.75); border-radius: 10px; background: rgba(255,255,255,.38); box-shadow: inset 1px 1px 2px rgba(255,255,255,.85), 0 4px 10px rgba(91,39,57,.1); }
+.admin-calendar .admin-calendar-controls button:hover { background: rgba(255,255,255,.7); }
+.admin-calendar .admin-calendar-grid { border: 1px solid rgba(255,255,255,.75); border-radius: 14px; box-shadow: inset 1px 1px 3px rgba(255,255,255,.8), 0 8px 20px rgba(91,39,57,.08); }
+.admin-calendar .admin-calendar-grid > div:first-child > div { background: linear-gradient(180deg, rgba(225,164,180,.8), rgba(208,143,161,.7)); }
+.admin-calendar .admin-calendar-grid > div:nth-child(2) > div { background: rgba(255,255,255,.48); transition: background .2s; }
+.admin-calendar .admin-calendar-grid > div:nth-child(2) > div:hover { background: rgba(255,255,255,.7); }
+.admin-calendar .admin-calendar-mobile > div:first-child { padding: 8px 0; border: 1px solid rgba(255,255,255,.75); border-radius: 10px; background: rgba(225,164,180,.48); box-shadow: inset 1px 1px 2px rgba(255,255,255,.7); }
+.admin-calendar .admin-calendar-mobile button span:first-child { box-shadow: inset 1px 1px 2px rgba(255,255,255,.65); }
+.admin-calendar .admin-calendar-modal { padding: 16px; }
+.admin-calendar .admin-calendar-modal .max-h-\[300px\] > div { border: 1px solid rgba(255,255,255,.75); border-radius: 10px; background: rgba(255,255,255,.45); box-shadow: inset 1px 1px 2px rgba(255,255,255,.8); }

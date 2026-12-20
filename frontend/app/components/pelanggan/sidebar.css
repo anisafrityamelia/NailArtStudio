@@ -1,0 +1,12 @@
+﻿.pelanggan-sidebar {
+  background: linear-gradient(165deg, rgba(210, 141, 159, .95), rgba(183, 108, 130, .94));
+  border-right: 1px solid rgba(255, 255, 255, .48);
+  box-shadow: inset 1px 0 2px rgba(255, 255, 255, .38), 8px 0 24px rgba(91, 39, 57, .1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.pelanggan-sidebar nav a { border: 1px solid transparent; border-radius: 10px; transition: background .2s, box-shadow .2s, transform .2s; }
+.pelanggan-sidebar nav a[aria-current="page"] { border-color: rgba(255, 255, 255, .5); background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 235, 239, .16)); box-shadow: inset 1px 1px 2px rgba(255, 255, 255, .5), 0 5px 12px rgba(91, 39, 57, .12); }
+.pelanggan-sidebar nav a:hover { background: rgba(255, 255, 255, .2); }
+.pelanggan-sidebar button:focus-visible, .pelanggan-sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pelanggan-sidebar nav a { transition: none; } }

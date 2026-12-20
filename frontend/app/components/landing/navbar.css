@@ -1,0 +1,27 @@
+﻿.landing-header {
+  background: linear-gradient(135deg, rgba(125, 52, 75, .88), rgba(151, 76, 96, .82));
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .32), 0 8px 25px rgba(91, 39, 57, .2);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.landing-nav button { position: relative; cursor: pointer; }
+.landing-nav button:focus-visible, .landing-header button:focus-visible, .landing-header a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.landing-header .landing-login {
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 12px;
+  color: #7d344b;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 230, 235, .82));
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, .85), 0 5px 14px rgba(74, 27, 43, .2);
+  text-shadow: none;
+}
+.landing-header .landing-login:hover { background: linear-gradient(180deg, #fff, #f9dce4); }
+.landing-mobile-menu { background: rgba(125, 52, 75, .4); border-color: rgba(255, 255, 255, .3); }
+.landing-nav button { transition: transform .2s ease, color .2s ease; }
+.landing-nav button:hover { transform: scale(1.06); }
+.landing-header .landing-login { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.landing-header .landing-login:hover { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .landing-nav button, .landing-header .landing-login { transition: none; }
+  .landing-nav button:hover, .landing-header .landing-login:hover { transform: none; }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "../admin-pages.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import FilterLaporan from "./components/filter_laporan";
 import CardStatistik from "./components/card_statistik";
@@ -304,7 +305,7 @@ export default function LaporanPage() {
   }
 
   return (
-    <section>
+    <section className="admin-pages-ui">
       {/* Judul halaman */}
       <Judul_Halaman title="Laporan" />
 

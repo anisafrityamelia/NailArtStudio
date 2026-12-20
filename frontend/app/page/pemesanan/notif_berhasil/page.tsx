@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import "./notif-berhasil.css";
 
 
 export default function NotifBerhasil() {
@@ -20,7 +21,7 @@ export default function NotifBerhasil() {
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-6 sm:px-6 md:px-8 lg:px-10">
-        <section className="w-full max-w-[320px] rounded-lg bg-[#ffecf2] px-5 py-6 shadow-[0_12px_35px_rgba(125,52,75,0.22)] sm:max-w-[380px] sm:px-6 sm:py-7 md:max-w-[390px] md:px-7 md:py-8 lg:max-w-[410px]">
+        <section className="notif-berhasil-card w-full max-w-[320px] rounded-lg bg-[#ffecf2] px-5 py-6 shadow-[0_12px_35px_rgba(125,52,75,0.22)] sm:max-w-[380px] sm:px-6 sm:py-7 md:max-w-[390px] md:px-7 md:py-8 lg:max-w-[410px]">
           {/* Logo */}
           <div className="flex justify-center">
             <Image
@@ -48,7 +49,7 @@ export default function NotifBerhasil() {
             <button
               type="button"
               onClick={() => router.push("/page/pelanggan/pesanan")}
-              className="w-full cursor-pointer rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 shadow-soft-text"
+              className="notif-berhasil-button w-full cursor-pointer rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-2 text-sm font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 shadow-soft-text"
             >
               Selesai
             </button>

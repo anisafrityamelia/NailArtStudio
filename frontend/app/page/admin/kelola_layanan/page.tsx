@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "./kelola.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Tabel_Kelola_Layanan, {
   type Baris_Kelola_Layanan,
@@ -323,7 +324,7 @@ export default function KelolaLayananPage() {
     }
 
     return (
-        <>
+        <div className="kelola-layanan">
             <section>
                 {/* Judul halaman */}
                 <Judul_Halaman title="Kelola Layanan" />
@@ -373,6 +374,6 @@ export default function KelolaLayananPage() {
                 onUpdateKategoriHarga={handleUpdateKategoriHarga}
                 onHapusKategoriHarga={handleHapusKategoriHarga}
             />
-        </>
+        </div>
     );
 }

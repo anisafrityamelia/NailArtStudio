@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, CreditCard  } from "lucide-react";
+import "./pesanan.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import TabPesanan from "./components/tab_pesanan_pelanggan";
 import TabelPesananPelanggan from "./components/tabel_pesanan_pelanggan";
@@ -168,7 +169,7 @@ export default function PesananSayaPage() {
 
     return (
         <>
-            <section>
+            <section className="pesanan-saya">
                 {loading && (
                     <p className="mb-4 text-sm text-gray-500">
                         Memuat data pesanan...

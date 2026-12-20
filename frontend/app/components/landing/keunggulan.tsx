@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Reveal from "./reveal";
+import "./keunggulan.css";
 import { getBerandaLanding } from "@/app/lib/beranda";
 
 export default function Keunggulan() {
@@ -28,7 +29,7 @@ export default function Keunggulan() {
   }, []);
 
   return (
-    <section id="keunggulan" className="bg-[#f4f4f4] py-16 sm:py-20">
+    <section id="keunggulan" className="keunggulan-section py-16 sm:py-20">
       <div className="container-landing px-4 sm:px-6">
         <Reveal>
           <h2 className="text-center text-2xl font-bold text-[#7d344b] drop-shadow-sm sm:text-3xl md:text-4xl">
@@ -39,8 +40,8 @@ export default function Keunggulan() {
         <div className="mt-12 grid items-center gap-10 md:grid-cols-2">
           <Reveal delay={0.15} className="flex justify-center">
             <Image
-              src="/logo.png"
-              alt="Logo Alia Oye"
+              src="/logo2.png"
+              alt="Logo Nailart"
               width={420}
               height={420}
               className="h-auto w-[220px] object-contain transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-105 sm:w-[300px] md:w-[360px] lg:w-[420px]"
@@ -55,7 +56,7 @@ export default function Keunggulan() {
               {loading
                 ? "Memuat keunggulan..."
                 : deskripsi ||
-                  "Alia Oye Studio menawarkan layanan kecantikan kuku dengan hasil rapi, nyaman, dan berkualitas."}
+                  "Nail Art Studio menawarkan layanan kecantikan kuku dengan hasil rapi, nyaman, dan berkualitas."}
             </p>
           </Reveal>
         </div>

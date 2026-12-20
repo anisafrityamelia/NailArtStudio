@@ -73,7 +73,7 @@ export default function Jadwal_Bulanan({
     );
 
     return (
-        <section className="rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-4 shadow-[0_3px_8px_rgba(160,84,108,0.18)] sm:p-5">
+        <section className="admin-glass-panel rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-4 shadow-[0_3px_8px_rgba(160,84,108,0.18)] sm:p-5">
             <div className="mb-5 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center">
                 <select
                     value={bulan_aktif}

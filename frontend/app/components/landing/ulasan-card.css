@@ -1,0 +1,8 @@
+﻿.glass-review-card {
+  border: 1px solid rgba(255, 255, 255, .65);
+  background: linear-gradient(145deg, rgba(139, 58, 82, .9), rgba(158, 76, 99, .83));
+  box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .35), inset -2px -2px 4px rgba(104, 42, 58, .2), 0 10px 22px rgba(91, 39, 57, .2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.glass-review-card:hover { box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .35), 0 18px 38px rgba(91, 39, 57, .25); }

@@ -1,0 +1,5 @@
+﻿.admin-sidebar nav summary, .admin-sidebar nav > button { border: 1px solid transparent; border-radius: 10px; transition: background .2s, box-shadow .2s; }
+.admin-sidebar nav summary:hover, .admin-sidebar nav > button:hover { background: rgba(255, 255, 255, .2); }
+.admin-sidebar nav > button[aria-current="page"] { border-color: rgba(255, 255, 255, .5); background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 235, 239, .16)); box-shadow: inset 1px 1px 2px rgba(255, 255, 255, .5), 0 5px 12px rgba(91, 39, 57, .12); }
+.admin-sidebar summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .admin-sidebar nav summary, .admin-sidebar nav > button { transition: none; } }

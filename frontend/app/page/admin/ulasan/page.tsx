@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "../admin-pages.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Filter_Ulasan from "./components/filter_ulasan";
 import Tabel_Ulasan from "./components/tabel_ulasan";
@@ -217,7 +218,7 @@ export default function UlasanPage() {
   }
 
   return (
-    <>
+    <div className="admin-pages-ui">
       <section>
         <Judul_Halaman title="Kelola Ulasan" />
 
@@ -258,6 +259,6 @@ export default function UlasanPage() {
         onClose={handleTutupModalHide}
         onConfirm={handleKonfirmasiHide}
       />
-    </>
+    </div>
   );
 }

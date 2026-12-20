@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Reveal from "./reveal";
+import "./kontak.css";
 import { getBerandaLanding } from "@/app/lib/beranda";
 
 type DataKontak = {
@@ -98,7 +99,7 @@ export default function Kontak() {
   return (
     <section
       id="kontak"
-      className="relative overflow-hidden bg-[#84344f] pb-[clamp(40px,6vw,64px)] max-[420px]:pb-9"
+      className="kontak-section relative overflow-hidden bg-[#84344f] pb-[clamp(40px,6vw,64px)] max-[420px]:pb-9"
     >
       <div className="mb-[clamp(34px,5vw,56px)] h-[14px] w-full max-md:mb-7 max-md:h-2.5" />
 
@@ -106,14 +107,14 @@ export default function Kontak() {
         <div className="grid grid-cols-[minmax(320px,1fr)_minmax(320px,1.05fr)] items-center gap-[clamp(28px,4vw,52px)] max-[991px]:grid-cols-1 max-[991px]:gap-7">
           <Reveal
             delay={0.3}
-            className="min-h-[270px] overflow-hidden rounded-3xl bg-[#f6f6f6] shadow-[0_10px_24px_rgba(0,0,0,0.22)] 
+            className="kontak-map min-h-[270px] overflow-hidden rounded-3xl bg-[#f6f6f6] shadow-[0_10px_24px_rgba(0,0,0,0.22)] 
           max-[991px]:mx-auto max-[991px]:w-full max-[991px]:max-w-[720px] 
           max-md:min-h-[240px] max-md:rounded-[20px] 
           max-[420px]:min-h-[220px] max-[420px]:rounded-[18px]"
           >
             {linkMaps ? (
               <iframe
-                title="Lokasi Alia Oye Studio"
+                title="Lokasi Nail Art Studio"
                 src={linkMaps}
                 className="block h-full min-h-[270px] w-full border-0 max-md:min-h-[240px] max-[420px]:min-h-[220px]"
                 loading="lazy"
@@ -198,7 +199,7 @@ export default function Kontak() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="inline-flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-white text-[#84344f] shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 max-md:h-12 max-md:w-12 max-md:rounded-xl"
+                    className="kontak-social inline-flex h-[54px] w-[54px] items-center justify-center rounded-[14px] bg-white text-[#84344f] shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 max-md:h-12 max-md:w-12 max-md:rounded-xl"
                   >
                     <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
                       {item.icon}

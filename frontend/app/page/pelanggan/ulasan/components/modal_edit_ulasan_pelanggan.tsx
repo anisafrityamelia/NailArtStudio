@@ -77,10 +77,10 @@ export default function ModalEditUlasanPelanggan({
   };
 
    return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/40 px-4 py-6">
+    <div className="ulasan-modal fixed inset-0 z-50 overflow-y-auto bg-black/40 px-4 py-6">
         <div className="flex min-h-full items-center justify-center">
-            <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl">
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-4 shadow-soft-text">
+            <div className="ulasan-modal-card max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl">
+                <div className="ulasan-modal-header sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-4 shadow-soft-text">
                     <h2 className="text-base font-semibold text-[#7D344B] sm:text-lg">
                         Edit Rating & Ulasan
                     </h2>

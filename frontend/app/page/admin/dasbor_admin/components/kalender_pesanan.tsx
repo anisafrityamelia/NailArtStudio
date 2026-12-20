@@ -97,12 +97,12 @@ export default function Kalender_Pesanan({
     } | null>(null);
 
     return (
-        <section className="rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-5 shadow-[0_3px_8px_rgba(160,84,108,0.18)]">
+        <section className="admin-calendar admin-glass-panel rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-5 shadow-[0_3px_8px_rgba(160,84,108,0.18)]">
             <h2 className="mb-5 text-[16px] font-semibold text-[#7d344b]">
                 Kalender
             </h2>
 
-            <div className="mb-5 grid grid-cols-[32px_160px_32px] items-center justify-center gap-3">
+            <div className="admin-calendar-controls mb-5 grid grid-cols-[32px_160px_32px] items-center justify-center gap-3">
                 <button
                     type="button"
                     onClick={on_bulan_sebelumnya}
@@ -125,7 +125,7 @@ export default function Kalender_Pesanan({
             </div>
 
             {/* tampilan kalender versi mobile */}
-            <div className="block sm:hidden">
+            <div className="admin-calendar-mobile block sm:hidden">
                 <div className="grid grid-cols-7 text-center text-[13px] text-[#7d344b]">
                     {nama_hari.map((hari) => (
                         <div key={hari}>{hari.slice(0, 3)}</div>
@@ -171,7 +171,7 @@ export default function Kalender_Pesanan({
 
             {/* tampilan kalender versi desktop */}
             <div className="hidden overflow-x-auto sm:block">
-                <div className="min-w-[980px] overflow-hidden rounded-[10px] border border-[#7d344b]">
+                <div className="admin-calendar-grid min-w-[980px] overflow-hidden rounded-[10px] border border-[#7d344b]">
                     {/* Header nama hari */}
                     <div className="grid grid-cols-7">
                         {nama_hari.map((hari, index) => (
@@ -258,7 +258,7 @@ export default function Kalender_Pesanan({
             {/* modal pesanan muncul saat tanggal di kalender mobile diklik */}
             {tanggal_dipilih && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
-                    <div className="w-full max-w-[360px] rounded-lg bg-white p-4 shadow-lg">
+                    <div className="admin-calendar-modal w-full max-w-[360px] rounded-lg bg-white p-4 shadow-lg">
                         <div className="mb-4 flex items-center justify-between">
                             <div>
                                 <p className="text-[13px] text-[#b06d82]">

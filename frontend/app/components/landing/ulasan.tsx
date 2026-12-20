@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Reveal from "./reveal";
+import "./ulasan-card.css";
 import { getUlasanLanding } from "@/app/lib/ulasan";
 
 type UlasanLanding = {
@@ -109,7 +110,7 @@ export default function Ulasan() {
               return (
                 <article
                   key={ulasan.id_ulasan}
-                  className="group w-full max-w-[320px] overflow-hidden rounded-[20px] bg-[#873752] shadow-[0_10px_22px_rgba(0,0,0,0.2)]
+                  className="glass-review-card group w-full max-w-[320px] overflow-hidden rounded-[20px] bg-[#873752] shadow-[0_10px_22px_rgba(0,0,0,0.2)]
                   origin-center transition-[transform,box-shadow,border-color] duration-[260ms] ease-in-out hover:translate-y-0
                   max-md:w-full max-[420px]:rounded-[14px] supports-[hover:hover]:hover:translate-y-[-10px]
                   supports-[hover:hover]:hover:shadow-[0_18px_38px_rgba(0,0,0,0.2)]"

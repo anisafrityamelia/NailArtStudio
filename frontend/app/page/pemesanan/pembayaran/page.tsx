@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import "./pembayaran.css";
 import {
   InputReadonly,
   TextareaReadonly,
@@ -256,7 +257,7 @@ export default function PembayaranUniversal() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-y-auto px-4 sm:px-6">
+    <main className="pembayaran-page relative min-h-screen overflow-y-auto px-4 sm:px-6">
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/background (burgundy).png')" }}
@@ -264,8 +265,8 @@ export default function PembayaranUniversal() {
       <div className="fixed inset-0 bg-black/40" />
 
       <div className="relative z-10 flex min-h-screen items-center justify-center">
-        <section className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-[#ffecf2] shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text">
-          <div className="sticky top-0 z-10 flex items-center border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-3 shadow-soft-text">
+        <section className="pembayaran-card max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-[#ffecf2] shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text">
+          <div className="pembayaran-header sticky top-0 z-10 flex items-center border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-3 shadow-soft-text">
             <button
               type="button"
               onClick={() => router.back()}
@@ -288,7 +289,7 @@ export default function PembayaranUniversal() {
               </p>
             ) : (
               <>
-                <div className="rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
+                <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
                   <h2 className="mb-4 text-sm font-semibold sm:text-base">
                     Detail Pesanan
                   </h2>
@@ -313,7 +314,7 @@ export default function PembayaranUniversal() {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
+                <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
                   <h2 className="mb-4 text-sm font-semibold sm:text-base">
                     Detail Pembayaran
                   </h2>
@@ -331,7 +332,7 @@ export default function PembayaranUniversal() {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
+                <div className="pembayaran-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
                   <h2 className="mb-4 text-sm font-semibold sm:text-base">
                     Unggah Bukti Transfer
                   </h2>
@@ -352,7 +353,7 @@ export default function PembayaranUniversal() {
                   type="button"
                   onClick={handleSubmitPembayaran}
                   disabled={loading}
-                  className="mt-1 cursor-pointer w-full rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-1.5 text-xs font-medium text-white shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 sm:text-sm mb-2 disabled:opacity-60"
+                  className="pembayaran-submit mt-1 cursor-pointer w-full rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-1.5 text-xs font-medium text-white shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 sm:text-sm mb-2 disabled:opacity-60"
                 >
                   {loading ? "Memproses..." : "Kirim"}
                 </button>

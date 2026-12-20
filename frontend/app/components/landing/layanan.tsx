@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Reveal from "./reveal";
+import "./layanan-card.css";
 import API_BASE_URL from "@/app/lib/api";
 
 type GambarLayanan = {
@@ -240,7 +241,7 @@ export default function Layanan() {
 
           <Reveal
             delay={0.3}
-            className={`max-md:flex max-md:gap-[18px] max-md:overflow-x-auto max-md:scroll-smooth max-md:snap-x max-md:snap-mandatory 
+            className={`layanan-card-list max-md:flex max-md:gap-[18px] max-md:overflow-x-auto max-md:scroll-smooth max-md:snap-x max-md:snap-mandatory 
             max-md:px-1 max-md:pb-4 max-md:[&::-webkit-scrollbar]:hidden max-md:[-ms-overflow-style:none] max-md:[scrollbar-width:none]
             md:grid md:grid-cols-3 md:gap-[18px] md:transition-all md:duration-[520ms] 
             md:ease-[cubic-bezier(0.22,1,0.36,1)] md:will-change-transform md:will-change-opacity ${kelasAnimasi}`}
@@ -268,12 +269,12 @@ export default function Layanan() {
               (jumlahTampil === 1 ? daftarLayanan : layananTampil).map((layanan) => (
                 <article
                   key={jumlahTampil === 1 ? layanan.id : `${layanan.id}-${indexAktif}`}
-                  className="w-full max-md:mx-auto max-md:min-w-[210px] max-md:max-w-[210px] max-md:snap-center origin-center rounded-2xl border 
+                  className="layanan-card glass-service-card w-full max-md:mx-auto max-md:min-w-[210px] max-md:max-w-[210px] max-md:snap-center origin-center rounded-2xl border 
                   border-[rgba(138,62,85,0.14)] bg-[rgba(221,152,173,0.2)] p-[18px] shadow-[0_6px_14px_rgba(0,0,0,0.18)] 
                   transition-all duration-[260ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-[10px] 
                   [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_18px_38px_rgba(0,0,0,0.2)] max-[420px]:p-2.5"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white">
+                  <div className="layanan-card-image relative aspect-square w-full overflow-hidden rounded-xl bg-white">
                     <img
                       src={layanan.gambar}
                       alt={layanan.alt}
@@ -286,7 +287,7 @@ export default function Layanan() {
                     />
                   </div>
 
-                  <div className="flex flex-col max-md:gap-[10px] gap-[14px] pt-[14px]">
+                  <div className="layanan-card-content flex flex-col max-md:gap-[10px] gap-[14px] pt-[14px]">
                     <h3
                       className="max-md:text-[14px] text-[17px] font-semibold text-[#7d344b] transition-all duration-200 md:text-[18px] 
                       [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-px 

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, Pencil } from "lucide-react";
 import Tabel_Pesanan from "../components/tabel_pesanan";
+import "../../../pelanggan/pesanan/pesanan.css";
+import "../pesanan.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Filter_Pesanan from "../components/filter_pesanan";
 import ModalDetailPesanan from "../components/modal_detail_pesanan";
@@ -295,7 +297,7 @@ export default function PesananAktifPage() {
 
   return (
     <>
-      <section>
+      <section className="pesanan-saya admin-pesanan">
         {loading && (
           <p className="mb-4 text-sm text-gray-500">
             Memuat data pesanan...

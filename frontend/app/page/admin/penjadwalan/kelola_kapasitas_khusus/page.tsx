@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import "../penjadwalan.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Tabel_Kapasitas_Khusus from "./components/tabel_kapasitas_khusus";
 import ModalTambahKapasitasKhusus from "./components/modal_tambah_kapasitas_khusus";
@@ -199,8 +200,8 @@ export default function KelolaKapasitasKhususPage() {
     }
 
     return (
-        <>
-            <section className="space-y-4">
+    <div className="penjadwalan-ui">
+      <section className="space-y-4">
                 {/* Judul halaman */}
                 <Judul_Halaman title="Kelola Kapasitas Khusus" />
     
@@ -256,6 +257,6 @@ export default function KelolaKapasitasKhususPage() {
                 onClose={handleTutupModalHapus}
                 onConfirm={handleKonfirmasiHapus}
             />
-        </>
+        </div>
     );
 }

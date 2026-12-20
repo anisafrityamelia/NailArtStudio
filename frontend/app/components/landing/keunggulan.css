@@ -1,0 +1,4 @@
+﻿.keunggulan-section { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 12% 20%, rgba(255,255,245,.9), transparent 45%), radial-gradient(ellipse at 88% 80%, rgba(218,155,170,.42), transparent 43%), linear-gradient(135deg, #f9efed, #f4dfe1 55%, #f7eae4); }
+.keunggulan-section::before, .keunggulan-section::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(4px); }
+.keunggulan-section::before { width: 210px; height: 210px; left: -80px; bottom: -70px; background: rgba(255,255,255,.38); }
+.keunggulan-section::after { width: 150px; height: 150px; right: -45px; top: 25px; background: rgba(205,134,151,.15); }

@@ -11,7 +11,7 @@ type Props_Tabel_Pesanan = {
 
 export default function Tabel_Pesanan({ data, renderActions, highlightMenungguKonfirmasi = false }: Props_Tabel_Pesanan) {
   return (
-    <div className="rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm overflow-hidden">
+    <div className="pesanan-table-card rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm overflow-hidden">
       <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse table-fixed text-[10px] sm:text-xs md:min-w-[820px] md:text-sm">
           <thead className="bg-[#dd98ad] text-[#7d344b]">

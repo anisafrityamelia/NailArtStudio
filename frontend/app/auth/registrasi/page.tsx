@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
+import "./registrasi.css";
 
 export default function RegistrasiPage() {
   const router = useRouter();
@@ -63,7 +64,7 @@ export default function RegistrasiPage() {
       localStorage.setItem("user", JSON.stringify(result.user));
 
       router.push("/auth/login");
-    } catch (error) {
+    } catch {
       setError("Tidak bisa terhubung ke server. Pastikan backend Laravel sudah berjalan.");
     } finally {
       setLoading(false);
@@ -71,17 +72,18 @@ export default function RegistrasiPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_#FFECF2_0%,_#FFECF2_30%,_transparent_58%),radial-gradient(circle_at_top_right,_rgba(221,152,173,0.4)_0%,_rgba(221,152,173,0.4)_30%,_transparent_60%),radial-gradient(circle_at_bottom_left,_rgba(221,152,173,0.88)_0%,_rgba(221,152,173,0.72)_26%,_transparent_58%),radial-gradient(circle_at_bottom_right,_#FFECF2_0%,_#FFECF2_30%,_transparent_58%),linear-gradient(135deg,_#fff6f9_0%,_#f7dce5_45%,_#fbeff4_100%)] px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center">
-        <section className="grid w-full max-w-[720px] overflow-hidden rounded-2xl border border-white/40 bg-white/20 shadow-[0_20px_50px_rgba(125,52,75,0.16)] backdrop-blur-[10px] md:grid-cols-[1fr_1fr]">
+    <main className="register-page auth-ambient min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top_left,_#fffaf8_0%,_transparent_55%),radial-gradient(ellipse_at_bottom_right,_#e7b8c5_0%,_transparent_55%),linear-gradient(135deg,_#f9ecee_0%,_#f3dce2_50%,_#f8eeeb_100%)] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="auth-sparkles" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center">
+        <section className="register-card grid w-full max-w-[760px] overflow-hidden rounded-[24px] border border-white/70 bg-white/70 shadow-[0_20px_60px_rgba(106,48,68,0.16)] backdrop-blur-[10px] md:grid-cols-[1fr_1fr]">
           {/* Card kiri */}
-          <div className="bg-[linear-gradient(135deg,rgba(255,236,242,0.88),rgba(243,199,213,0.86)_42%,rgba(231,178,196,0.82)_100%)] px-4 py-6 sm:px-6 md:px-4 shadow-soft-text">
-            <div className="mx-auto w-full max-w-[260px]">
-              <h1 className="mb-5 text-center text-[22px] font-semibold text-[#7D344B] sm:text-[26px]">
+          <div className="register-form-panel bg-[linear-gradient(145deg,#fff9f8,#f8e8eb)] px-6 py-8 sm:px-8 md:px-8 md:py-10">
+            <div className="mx-auto w-full max-w-[320px]">
+              <h1 className="mb-6 text-center text-[22px] font-semibold text-[#7D344B] sm:text-[26px]">
                 Membuat Akun
               </h1>
 
-              <form onSubmit={handleSubmit} className="space-y-3">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex flex-col gap-1">
                   <label className="text-sm font-semibold text-[#7D344B]">
                     Email
@@ -91,7 +93,7 @@ export default function RegistrasiPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Masukkan Email Anda"
-                    className="h-9 w-full rounded-md border border-[#dd98ad] bg-[#f7dbe4]/80 px-3 text-sm text-[#7D344B] outline-none transition placeholder:text-[#a97084] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e8b2c4] shadow-soft-text"
+                    className="h-11 w-full rounded-lg border border-[#dfc3cb] bg-white/80 px-3 text-base text-[#7D344B] outline-none transition placeholder:text-[#a98590] focus:border-[#a94d68] focus:ring-2 focus:ring-[#eac8d2]"
                     required
                   />
                 </div>
@@ -105,7 +107,7 @@ export default function RegistrasiPage() {
                     value={nama}
                     onChange={(e) => setNama(e.target.value)}
                     placeholder="Masukkan Nama Anda"
-                    className="h-9 w-full rounded-md border border-[#dd98ad] bg-[#f7dbe4]/80 px-3 text-sm text-[#7D344B] outline-none transition placeholder:text-[#a97084] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e8b2c4] shadow-soft-text"
+                    className="h-11 w-full rounded-lg border border-[#dfc3cb] bg-white/80 px-3 text-base text-[#7D344B] outline-none transition placeholder:text-[#a98590] focus:border-[#a94d68] focus:ring-2 focus:ring-[#eac8d2]"
                     required
                   />
                 </div>
@@ -123,7 +125,7 @@ export default function RegistrasiPage() {
                       setNoHp(value);
                     }}
                     placeholder="Masukkan No WA (Aktif)"
-                    className="h-9 w-full rounded-md border border-[#dd98ad] bg-[#f7dbe4]/80 px-3 text-sm text-[#7D344B] outline-none transition placeholder:text-[#a97084] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e8b2c4] shadow-soft-text"
+                    className="h-11 w-full rounded-lg border border-[#dfc3cb] bg-white/80 px-3 text-base text-[#7D344B] outline-none transition placeholder:text-[#a98590] focus:border-[#a94d68] focus:ring-2 focus:ring-[#eac8d2]"
                     required
                   />
                 </div>
@@ -139,7 +141,7 @@ export default function RegistrasiPage() {
                       onChange={(e) => setKataSandi(e.target.value)}
                       placeholder="Minimal 6 Karakter"
                       minLength={6}
-                      className="h-9 w-full rounded-md border border-[#dd98ad] bg-[#f7dbe4]/80 px-3 text-sm text-[#7D344B] outline-none transition placeholder:text-[#a97084] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e8b2c4] shadow-soft-text"
+                      className="h-11 w-full rounded-lg border border-[#dfc3cb] bg-white/80 px-3 text-base text-[#7D344B] outline-none transition placeholder:text-[#a98590] focus:border-[#a94d68] focus:ring-2 focus:ring-[#eac8d2]"
                       required
                     />
                     <button
@@ -167,7 +169,7 @@ export default function RegistrasiPage() {
                       value={konfirmasiKataSandi}
                       onChange={(e) => setKonfirmasiKataSandi(e.target.value)}
                       placeholder="Konfirmasi Kata Sandi Anda"
-                      className="h-9 w-full rounded-md border border-[#dd98ad] bg-[#f7dbe4]/80 px-3 text-sm text-[#7D344B] outline-none transition placeholder:text-[#a97084] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e8b2c4] shadow-soft-text"
+                      className="h-11 w-full rounded-lg border border-[#dfc3cb] bg-white/80 px-3 text-base text-[#7D344B] outline-none transition placeholder:text-[#a98590] focus:border-[#a94d68] focus:ring-2 focus:ring-[#eac8d2]"
                       required
                     />
                     <button
@@ -188,7 +190,7 @@ export default function RegistrasiPage() {
                 </div>
 
                 {error && (
-                  <p className="rounded-md bg-red-100 px-3 py-2 text-xs font-medium text-red-700">
+                  <p className="rounded-md bg-red-100 px-3 py-2 text-sm font-medium text-red-700">
                     {error}
                   </p>
                 )}
@@ -196,7 +198,7 @@ export default function RegistrasiPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-4 flex h-9 w-full items-center justify-center rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] text-sm font-semibold text-white shadow-md transition duration-200 hover:-translate-y-[1px] hover:brightness-110 hover:shadow-[0_12px_24px_rgba(125,52,75,0.28)] focus:outline-none focus:shadow-[0_0_0_4px_rgba(255,255,255,0.2)] active:translate-y-0 text-shadow-soft cursor-pointer"
+                  className="register-submit mt-4 flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#a94d68] to-[#713047] text-sm font-semibold text-white shadow-md transition duration-200 hover:brightness-110 hover:shadow-[0_12px_24px_rgba(125,52,75,0.28)] focus:outline-none focus:shadow-[0_0_0_4px_rgba(255,255,255,0.2)] text-shadow-soft cursor-pointer"
                 >
                   {loading ? "Memproses..." : "Buat Akun"}
                 </button>
@@ -206,7 +208,7 @@ export default function RegistrasiPage() {
                 Sudah punya akun?{" "}
                 <Link
                   href="/auth/login"
-                  className="font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-[2px] text-shadow-soft inline-block"
+                  className="font-semibold text-[#a04460] underline decoration-[#c98b9d] underline-offset-4 transition-all duration-200 ease-out inline-block"
                 >
                   Ayo Masuk!
                 </Link>
@@ -215,14 +217,14 @@ export default function RegistrasiPage() {
           </div>
 
           {/* Card kanan */}
-          <div className="hidden md:flex items-center justify-center bg-white px-6 py-10 md:min-h-full md:px-10">
-            <div className="relative flex w-full max-w-[170px] items-center justify-center md:max-w-[190px] lg:max-w-[240px]">
+          <div className="register-logo-panel order-first flex items-center justify-center bg-[#fffaf9] md:order-none px-6 py-6 md:min-h-full md:px-10 md:py-10">
+            <div className="relative flex w-full max-w-[110px] items-center justify-center md:max-w-[190px] lg:max-w-[240px]">
               <Image
-                src="/logo1.png"
+                src="/logo2.png"
                 alt="Logo Registrasi"
                 width={220}
                 height={220}
-                className="h-auto w-full object-contain drop-shadow-[0_10px_20px_rgba(125,52,75,0.18)]"
+                className="auth-logo-motion h-auto w-full object-contain drop-shadow-[0_10px_20px_rgba(125,52,75,0.18)]"
                 priority
               />
             </div>

@@ -294,9 +294,9 @@ export default function ModalEditLayanan({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 py-4 sm:px-4 sm:py-6">
-      <div className="max-h-[94vh] w-full max-w-[330px] overflow-y-auto rounded-xl bg-[#ffecf2] shadow-[0_15px_45px_rgba(125,52,75,0.25)] sm:max-w-md sm:rounded-2xl md:max-w-4xl lg:max-w-6xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-4 py-3 shadow-soft-text sm:px-5 sm:py-4 md:px-7">
+    <div className="kelola-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 py-4 sm:px-4 sm:py-6">
+      <div className="kelola-modal-card max-h-[94vh] w-full max-w-[330px] overflow-y-auto rounded-xl bg-[#ffecf2] shadow-[0_15px_45px_rgba(125,52,75,0.25)] sm:max-w-md sm:rounded-2xl md:max-w-4xl lg:max-w-6xl">
+        <div className="kelola-modal-header sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] bg-[#ffecf2] px-4 py-3 shadow-soft-text sm:px-5 sm:py-4 md:px-7">
           <h2 className="text-sm font-semibold text-[#7D344B] sm:text-lg">
             Edit Layanan
           </h2>

@@ -132,7 +132,7 @@ export default function Card_Galeri_Beranda({ dataBeranda, onRefresh }: Props) {
   const dataTampil = isEdit ? draftGaleri : mappingGaleri();
 
   return (
-    <section className="rounded-xl border border-[#d3a0b0] bg-white/40 p-5 shadow-sm">
+    <section className="kelola-glass-panel rounded-xl border border-[#d3a0b0] bg-white/40 p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h3 className="text-base font-semibold text-[#7D344B] sm:text-lg">

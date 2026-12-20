@@ -28,7 +28,7 @@ export default function Tabel_Ulasan({
   onBeriUlasan,
 }: Props_Tabel_Ulasan) {
   return (
-    <div className="overflow-hidden rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm">
+    <div className="ulasan-table-card overflow-hidden rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm">
       <div className="w-full overflow-x-auto md:overflow-x-auto">
         <table className="w-full table-fixed border-collapse text-[11px] sm:text-xs md:min-w-[820px] md:text-sm">
           <thead className="bg-[#dd98ad] text-[#7d344b]">

@@ -31,8 +31,8 @@ export default function Beranda() {
         <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-12 sm:px-6 sm:py-16 md:px-8">
           <div className="flex w-full items-center justify-center">
             <Image
-              src="/logo full 1 alia oye (putih).png"
-              alt="Logo Alia Oye Studio"
+              src="/logo full 1 nailart (putih).png"
+              alt="Logo Nailart Studio"
               width={500}
               height={500}
               className="h-auto w-[300px] object-contain sm:w-[400px] md:w-[400px] lg:w-[400px] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)] animate-[float_5s_ease-in-out_infinite]"

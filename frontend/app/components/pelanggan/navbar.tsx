@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Bell, KeyRound, LogOut, Menu, MoreVertical } from "lucide-react";
+import "./navbar.css";
 import ModalGantiPassword from "@/app/components/ui/modal-ganti-password";
 import Image from "next/image";
 import { logout } from "@/app/lib/auth";
@@ -74,7 +75,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
   return (
     <>
       {/* Header utama pelanggan */}
-      <header className="flex h-16 w-full shrink-0 items-center justify-between bg-[#7d344b] px-3 text-white shadow-md sm:px-6">
+      <header className="pelanggan-header relative z-50 flex h-16 w-full shrink-0 items-center justify-between bg-[#7d344b] px-3 text-white shadow-md sm:px-6">
         {/* Bagian kiri: tombol menu mobile dan logo */}
         <div className="flex min-w-0 items-center gap-3">
           <button
@@ -86,8 +87,8 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
           </button>
 
           <Image
-            src="/logo full alia oye (putih).png"
-            alt="Alia Oye Logo"
+            src="/logo full nailart (putih).png"
+            alt="Nailart Logo"
             width={230}
             height={80}
             className="h-auto w-[138px] object-contain sm:w-[210px]"
@@ -118,7 +119,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
             </button>
 
             {isNotifOpen && (
-              <div className="absolute right-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-[#dd98ad] bg-[#ffecf2] text-[#7d344b] shadow-soft-text">
+              <div className="pelanggan-header-dropdown absolute right-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-[#dd98ad] bg-[#ffecf2] text-[#7d344b] shadow-soft-text">
                 <div className="border-b border-[#efcfd8] px-4 py-3">
                   <p className="text-sm font-semibold">Notifikasi</p>
                 </div>
@@ -172,7 +173,7 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
             </button>
 
             {isMenuOpen && (
-              <div className="absolute right-0 top-12 z-50 w-45 overflow-hidden rounded-2xl border border-[#dd98ad] bg-[#ffecf2] text-[#7d344b] shadow-soft-text">
+              <div className="pelanggan-header-dropdown pelanggan-account-menu absolute right-0 top-12 z-50 w-45 overflow-hidden rounded-2xl border border-[#dd98ad] bg-[#ffecf2] text-[#7d344b] shadow-soft-text">
                 <div className="border-b border-[#efcfd8] px-4 py-2">
                   <p className="break-words text-[15px] font-semibold leading-snug">
                     {userName || "User"}

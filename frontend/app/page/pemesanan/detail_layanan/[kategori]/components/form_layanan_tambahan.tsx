@@ -203,7 +203,7 @@ export default function FormLayananTambahan({ layanan }: Props) {
                         {pilihanAreaWaxing.map((item) => (
                             <label
                                 key={item}
-                                className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs ${
+                                className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs font-medium text-[#633344] ${
                                     areaWaxing.includes(item)
                                         ? "border-[#E45082] bg-[#f8dfe8]"
                                         : "border-[#dd98ad] bg-white"

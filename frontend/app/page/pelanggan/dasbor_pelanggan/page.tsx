@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Pencil, Save } from "lucide-react";
+import "./dasbor.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import { getCurrentUser, updateProfile, updateFotoProfil, } from "@/app/lib/auth";
 
@@ -92,16 +93,17 @@ export default function DashboardPelangganPage() {
   }
 
   return (
-    <section className="w-full">
+    <section className="dasbor-pelanggan w-full">
       {/* Judul halaman */}
       <Judul_Halaman title="Dasbor Pelanggan" />
 
-      <div className="relative mx-auto w-full max-w-[420px] overflow-visible sm:max-w-[570px]">
+      <div className="dasbor-profile-card lg:mx-auto lg:w-full lg:max-w-[820px] lg:rounded-2xl lg:border lg:border-white/80 lg:bg-white/45 lg:px-10 lg:py-5 lg:shadow-[0_12px_35px_rgba(125,52,75,0.08)]">
+      <div className="relative mx-auto w-full max-w-[420px] overflow-visible sm:max-w-[570px] lg:max-w-[680px]">
         {/* Banner atas */}
         <img
           src="/background-dasbor.jfif"
           alt="Background Profil"
-          className="h-[110px] w-full rounded-[12px] object-cover sm:h-[145px] sm:rounded-[14px]"
+          className="h-[110px] w-full rounded-[12px] object-cover sm:h-[145px] sm:rounded-[14px] lg:h-[135px]"
         />
 
         {/* Foto profil */}
@@ -116,7 +118,7 @@ export default function DashboardPelangganPage() {
             />
           </div>
 
-          <label className="absolute bottom-[2px] right-[0px] z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E45082] to-[#7D344B] shadow-[0_6px_16px_rgba(125,52,75,0.28)] sm:h-9 sm:w-9">
+          <label className="dasbor-photo-button absolute bottom-[2px] right-[0px] z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E45082] to-[#7D344B] shadow-[0_6px_16px_rgba(125,52,75,0.28)] sm:h-9 sm:w-9">
             <Pencil size={14} className="text-white" />
             <input
               type="file"
@@ -129,8 +131,8 @@ export default function DashboardPelangganPage() {
       </div>
 
       {/* Form */}
-      <div className="mx-auto mt-16 w-full max-w-[420px] sm:mt-20 sm:max-w-[570px]">
-        <div className="space-y-3 sm:space-y-4">
+      <div className="mx-auto mt-16 w-full max-w-[420px] sm:mt-20 sm:max-w-[570px] lg:mt-14 lg:max-w-[680px]">
+        <div className="space-y-3 sm:space-y-4 lg:space-y-3">
           <div className="flex flex-col gap-1">
             <label className="text-sm font-semibold text-[#7D344B] sm:text-base">
               Nama
@@ -141,7 +143,7 @@ export default function DashboardPelangganPage() {
               onChange={(e) => setNama(e.target.value)}
               disabled={!isEditing}
               placeholder="Masukkan Nama Anda"
-              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed"
+              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed lg:bg-white/70 lg:px-4 lg:py-2 lg:disabled:text-[#72515c] lg:disabled:opacity-100"
             />
           </div>
 
@@ -156,7 +158,7 @@ export default function DashboardPelangganPage() {
               onChange={(e) => setNoHp(e.target.value.replace(/\D/g, ""))}
               placeholder="Masukkan Nomor HP Anda"
               disabled={!isEditing}
-              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed"
+              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed lg:bg-white/70 lg:px-4 lg:py-3 lg:disabled:text-[#72515c] lg:disabled:opacity-100"
             />
           </div>
 
@@ -170,21 +172,22 @@ export default function DashboardPelangganPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Masukkan Email Anda"
               disabled={!isEditing}
-              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed"
+              className="w-full rounded-md border border-[#dd98ad] bg-transparent px-3 py-2 text-xs text-[#7D344B] outline-none transition shadow-soft-text placeholder:text-[#b57f91] focus:border-[#c75b82] focus:ring-2 focus:ring-[#e9a9c0] sm:text-sm disabled:opacity-60 disabled:text-gray-400 disabled:cursor-not-allowed lg:bg-white/70 lg:px-4 lg:py-3 lg:disabled:text-[#72515c] lg:disabled:opacity-100"
             />
           </div>
         </div>
 
-        <div className="mt-10 flex justify-end">
+        <div className="mt-10 flex justify-end lg:mt-5">
           <button
             type="button"
             onClick={handleButtonClick}
-            className="flex cursor-pointer items-center gap-2 rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-2 text-xs font-medium text-white shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 sm:px-4 sm:py-2 sm:text-sm"
+            className="dasbor-edit-button flex cursor-pointer items-center gap-2 rounded-md bg-gradient-to-r from-[#E45082] to-[#7D344B] px-4 py-2 text-xs font-medium text-white shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:opacity-95 sm:px-4 sm:py-2 sm:text-sm"
           >
             {isEditing ? <Save size={16} /> : <Pencil size={16} />}
             {isEditing ? "Simpan" : "Edit"}
           </button>
         </div>
+      </div>
       </div>
     </section>
   );

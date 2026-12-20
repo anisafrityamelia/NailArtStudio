@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import "./sidebar.css";
 import { usePathname } from "next/navigation";
 import {
     LayoutDashboard,
@@ -66,7 +67,7 @@ export default function Sidebar({
 
             {/* Sidebar utama: mode drawer di mobile, mode tetap di desktop */}
             <aside
-                className={`fixed left-0 top-16 bottom-0 z-40 flex w-[82vw] max-w-[280px] flex-col bg-[#dd98ad] text-white shadow-md transition-transform duration-300 md:static md:h-full md:max-w-none md:translate-x-0 md:shadow-none ${sidebarClass} ${mobileClass}`}
+                className={`pelanggan-sidebar fixed left-0 top-16 bottom-0 z-40 flex w-[82vw] max-w-[280px] flex-col bg-[#dd98ad] text-white shadow-md transition-transform duration-300 md:static md:h-full md:max-w-none md:translate-x-0 md:shadow-none ${sidebarClass} ${mobileClass}`}
             >
                 {/* Header sidebar khusus mobile */}
                 <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 md:hidden">
@@ -110,6 +111,7 @@ export default function Sidebar({
                                 href={item.href}
                                 onClick={onClose}
                                 title={isCollapsed ? item.title : undefined}
+                                aria-current={isActive ? "page" : undefined}
                                 className={`rounded-md px-2 py-2 transition ${isActive ? "bg-[#c9859c]" : "hover:bg-[#c9859c]"} ${isCollapsed ? "flex justify-center" : "flex items-start gap-2"}`}
                             >
                                 <Icon size={16} className="mt-0.5 shrink-0" />

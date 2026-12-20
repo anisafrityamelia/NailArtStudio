@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import "../pelanggan/sidebar.css";
+import "./sidebar.css";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -98,7 +100,7 @@ export default function Sidebar({
 
       {/* Sidebar utama: mode drawer di mobile, mode tetap di desktop */}
       <aside
-        className={`fixed left-0 top-16 bottom-0 z-40 flex w-[82vw] max-w-[280px] flex-col bg-[#dd98ad] text-white shadow-md transition-transform duration-300 md:static md:h-full md:max-w-none md:translate-x-0 md:shadow-none ${sidebarClass} ${mobileClass}`}
+        className={`pelanggan-sidebar admin-sidebar fixed left-0 top-16 bottom-0 z-40 flex w-[82vw] max-w-[280px] flex-col bg-[#dd98ad] text-white shadow-md transition-transform duration-300 md:static md:h-full md:max-w-none md:translate-x-0 md:shadow-none ${sidebarClass} ${mobileClass}`}
       >
         {/* Header sidebar khusus mobile */}
         <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 md:hidden">

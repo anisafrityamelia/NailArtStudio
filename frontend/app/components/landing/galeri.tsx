@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Reveal from "./reveal";
+import "./galeri.css";
 import { getBerandaLanding, getStorageUrl } from "@/app/lib/beranda";
 
 type ItemGaleri = {
@@ -100,7 +101,7 @@ export default function Galeri() {
         const hasilMapping = layoutGaleri
           .map((layout) => {
             const itemDatabase = galeriDatabase.find(
-              (item: any) => Number(item.urutan_tampil) === layout.urutan
+              (item: { urutan_tampil: number | string; path_gambar: string | null }) => Number(item.urutan_tampil) === layout.urutan
             );
 
             if (!itemDatabase?.path_gambar) {
@@ -132,14 +133,14 @@ export default function Galeri() {
   return (
     <section
       id="galeri"
-      className="scroll-mt-20 relative overflow-hidden py-[40px] md:py-[48px] lg:py-[72px]"
+      className="galeri-section scroll-mt-20 relative overflow-hidden py-[40px] md:py-[48px] lg:py-[72px]"
     >
       <div
         className="absolute inset-[-10px] z-0 scale-[1.04] bg-cover bg-center bg-no-repeat blur-[10px]"
         style={{ backgroundImage: "url('/bg 1.jpg')" }}
       />
 
-      <div className="absolute inset-0 z-[1] bg-black/20" />
+      <div className="galeri-overlay absolute inset-0 z-[1]" />
 
       <div className="container-landing relative z-[2] px-5 sm:px-8 lg:px-12 xl:px-20">
         <Reveal>
@@ -159,7 +160,7 @@ export default function Galeri() {
             <Reveal
               delay={0.1}
               key={item.id}
-              className={`group relative overflow-hidden rounded-[16px] bg-white/10 shadow-[0_10px_24px_rgba(0,0,0,0.22)]
+              className={`galeri-frame group relative overflow-hidden rounded-[16px] bg-white/10 shadow-[0_10px_24px_rgba(0,0,0,0.22)]
               transition-all duration-300 ease-out hover:-translate-y-[6px] hover:shadow-[0_18px_34px_rgba(0,0,0,0.3)]
               md:rounded-[18px] lg:rounded-[22px]
               ${item.className}

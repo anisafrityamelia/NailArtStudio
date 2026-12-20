@@ -66,12 +66,12 @@ export default function ModalDetailPesanan({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6"
+    <div className="detail-pesanan-modal admin-pesanan-modal fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6"
     >
-      <div className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl"
+      <div className="detail-pesanan-card max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-[#ffecf2] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] shadow-soft-text bg-[#ffecf2] px-5 py-4">
+        <div className="detail-pesanan-header sticky top-0 z-10 flex items-center justify-between border-b border-[#dd98ad] shadow-soft-text bg-[#ffecf2] px-5 py-4">
           <h2 className="text-base font-semibold text-[#7D344B] sm:text-lg">
             Detail Pesanan
           </h2>
@@ -85,7 +85,7 @@ export default function ModalDetailPesanan({
         </div>
 
         <div className="space-y-6 px-5 py-5">
-          <div className="rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
+          <div className="detail-pesanan-section rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
             <h3 className="mb-4 text-sm font-semibold text-[#7D344B] sm:text-base">
               Detail Pesanan
             </h3>
@@ -100,14 +100,14 @@ export default function ModalDetailPesanan({
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
+          <div className="detail-pesanan-section rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
             <h3 className="mb-4 text-sm font-semibold text-[#7D344B] sm:text-base">
               Detail Desain
             </h3>
             <RenderDetailDesain layanan={data?.layanan} data={data} />
           </div>
 
-          <div className="rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
+          <div className="detail-pesanan-section rounded-lg border border-[#dd98ad] shadow-soft-text bg-[#ffecf2] p-4">
             <h3 className="mb-4 text-sm font-semibold text-[#7D344B] sm:text-base">
               Detail Pembayaran
             </h3>

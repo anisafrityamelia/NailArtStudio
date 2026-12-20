@@ -8,7 +8,7 @@ type PropsTabelPesananPelanggan = {
 
 export default function TabelPesananPelanggan({ data, renderActions }: PropsTabelPesananPelanggan) {
     return (
-        <div className="rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm overflow-hidden">
+        <div className="pesanan-table-card rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm overflow-hidden">
             <div className="w-full overflow-x-auto md:overflow-x-auto">
                 <table className="w-full border-collapse table-fixed text-[11px] sm:text-xs md:min-w-[820px] md:text-sm">
                     <thead className="bg-[#dd98ad] text-[#7d344b]">

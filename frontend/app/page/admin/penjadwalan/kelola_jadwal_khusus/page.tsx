@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import "../penjadwalan.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Tabel_Jadwal_Khusus from "./components/tabel_jadwal_khusus";
 import ModalTambahJadwalKhusus from "./components/modal_tambah_jadwal_khusus";
@@ -222,7 +223,7 @@ export default function KelolaJadwalKhususPage() {
   }
 
   return (
-    <>
+    <div className="penjadwalan-ui">
       <section className="space-y-4">
         {/* Judul halaman */}
         <Judul_Halaman title="Kelola Jadwal Khusus" />
@@ -285,6 +286,6 @@ export default function KelolaJadwalKhususPage() {
         onClose={handleTutupModalHapus}
         onConfirm={handleKonfirmasiHapus}
       />
-    </>
+    </div>
   );
 }

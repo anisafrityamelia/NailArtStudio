@@ -12,10 +12,11 @@ export default function TabPesanan({
   const inactiveClass = "border-[#d8a4b4] bg-white text-[#a0516b] hover:bg-[#fde6ee]";
 
   return (
-    <div className="mb-5 flex flex-wrap gap-3">
+    <div className="pesanan-tabs mb-5 flex flex-wrap gap-3">
       <button
         type="button"
         onClick={() => onChangeTab("aktif")}
+        aria-pressed={activeTab === "aktif"}
         className={`${baseClass} ${activeTab === "aktif" ? activeClass : inactiveClass}`}
       >
         Pesanan Aktif
@@ -24,6 +25,7 @@ export default function TabPesanan({
       <button
         type="button"
         onClick={() => onChangeTab("riwayat")}
+        aria-pressed={activeTab === "riwayat"}
         className={`${baseClass} ${activeTab === "riwayat" ? activeClass : inactiveClass}`}
       >
         Riwayat Pesanan

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "./dasbor.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Card_Statistik from "./components/card_statistik";
 import Jadwal_Bulanan from "./components/jadwal_bulanan";
@@ -142,7 +143,7 @@ export default function DasborAdminPage() {
     }
 
     return (
-        <section className="space-y-5">
+        <section className="admin-dashboard space-y-5">
             <Judul_Halaman title="Dasbor Admin" />
 
             {loadingStatistik ? (
@@ -154,7 +155,7 @@ export default function DasborAdminPage() {
             )}
 
             {loadingJadwalBulanan ? (
-                <section className="rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-4 text-[13px] text-[#b06d82] shadow-[0_3px_8px_rgba(160,84,108,0.18)] sm:p-5">
+                <section className="admin-glass-panel rounded-[12px] border border-[#dd98ad] bg-[#fdf0f4] p-4 text-[13px] text-[#b06d82] shadow-[0_3px_8px_rgba(160,84,108,0.18)] sm:p-5">
                     Memuat jadwal bulanan...
                 </section>
             ) : (

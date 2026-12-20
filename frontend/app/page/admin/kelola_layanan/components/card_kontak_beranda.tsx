@@ -68,7 +68,7 @@ export default function Card_Kontak_Beranda({ dataBeranda, onRefresh }: Props) {
   }
 
   return (
-    <section className="rounded-xl border border-[#d3a0b0] bg-white/40 p-5 shadow-sm">
+    <section className="kelola-glass-panel rounded-xl border border-[#d3a0b0] bg-white/40 p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-base font-semibold text-[#7D344B] sm:text-lg">
           Kontak

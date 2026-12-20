@@ -1,0 +1,4 @@
+﻿.notif-berhasil-card { border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: linear-gradient(145deg, rgba(255,250,248,.97), rgba(250,224,229,.96)); box-shadow: inset 2px 2px 3px rgba(255,255,255,.9), 0 18px 45px rgba(91,39,57,.25); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.notif-berhasil-card .notif-berhasil-button { min-height: 44px; border: 1px solid rgba(255,255,255,.7); border-radius: 12px; background: linear-gradient(180deg, #d77e91, #bd586f 48%, #a7445d); box-shadow: inset 0 2px 2px rgba(255,255,255,.5), 0 7px 16px rgba(146,61,80,.23); }
+.notif-berhasil-button:focus-visible { outline: 3px solid #8d3d56; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .notif-berhasil-button { transition: none; } .notif-berhasil-button:hover { transform: none; } }

@@ -1,0 +1,28 @@
+﻿.dasbor-pelanggan .dasbor-profile-card {
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 250, .7), rgba(255, 235, 239, .43) 52%, rgba(255, 255, 255, .5));
+  box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .9), inset -2px -2px 4px rgba(151, 99, 104, .1), 0 18px 45px rgba(91, 39, 57, .13);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.dasbor-profile-card input:not([type="file"]) {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .45);
+  color: #7d344b;
+  text-shadow: none;
+  box-shadow: inset 2px 3px 7px rgba(160, 108, 117, .14), 0 1px 0 rgba(255, 255, 255, .8);
+  transition: border-color .2s, box-shadow .2s;
+}
+.dasbor-profile-card input:not([type="file"]):disabled { color: #72515c; opacity: 1; }
+.dasbor-profile-card input:not([type="file"]):focus { border-color: #bd7185; outline: none; box-shadow: 0 0 0 4px rgba(177, 85, 110, .16), inset 2px 3px 7px rgba(160, 108, 117, .1); }
+.dasbor-profile-card .dasbor-edit-button, .dasbor-profile-card .dasbor-photo-button {
+  border: 1px solid rgba(255, 255, 255, .7);
+  background: linear-gradient(180deg, #d77e91, #bd586f 48%, #a7445d);
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, .5), 0 7px 16px rgba(146, 61, 80, .23);
+}
+.dasbor-profile-card .dasbor-edit-button { min-height: 44px; border-radius: 12px; padding-left: 20px; padding-right: 20px; }
+.dasbor-profile-card .dasbor-edit-button:focus-visible, .dasbor-profile-card .dasbor-photo-button:focus-within { outline: 3px solid #8d3d56; outline-offset: 3px; }
+@media (max-width: 1023px) { .dasbor-pelanggan .dasbor-profile-card { padding: 20px; } }

@@ -52,7 +52,7 @@ export default function Tabel_Kelola_Layanan({
   };
 
   return (
-    <div className="overflow-hidden rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm">
+    <div className="kelola-glass-table overflow-hidden rounded-md border border-[#d3a0b0] bg-white/40 shadow-sm">
       <div className="w-full overflow-x-auto md:overflow-x-auto">
         <table className="w-full border-collapse text-[11px] sm:text-xs md:min-w-[1100px] md:text-sm">
           <thead className="bg-[#dd98ad] text-[#7d344b]">

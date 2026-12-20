@@ -1,0 +1,13 @@
+﻿.register-page { background: radial-gradient(ellipse at 15% 15%, #fff9ed 0%, transparent 45%), radial-gradient(ellipse at 85% 70%, #d895a4 0%, transparent 45%), radial-gradient(ellipse at 75% 10%, #c5bea5 0%, transparent 35%), linear-gradient(135deg, #f9edeb, #e8bec6 55%, #f9eee8); }
+.register-card { border: 1px solid rgba(255,255,255,.8); background: linear-gradient(145deg, rgba(255,255,250,.65), rgba(255,235,239,.42) 48%, rgba(255,255,255,.42)); box-shadow: inset 2px 2px 3px rgba(255,255,255,.9), inset -2px -2px 3px rgba(151,99,104,.18), 0 22px 60px rgba(91,39,57,.2); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.register-form-panel { background: rgba(255,250,248,.18); }
+.register-logo-panel { background: rgba(255,255,255,.2); box-shadow: inset 1px 0 rgba(255,255,255,.5); }
+.register-form-panel input { height: 48px; border: 1px solid rgba(255,255,255,.85); border-radius: 12px; background: rgba(255,255,255,.45); color: #7d344b; font-size: 15px; font-weight: 500; box-shadow: inset 2px 3px 7px rgba(160,108,117,.14), 0 1px 0 rgba(255,255,255,.8); transition: border-color .2s, box-shadow .2s; }
+.register-form-panel input::placeholder { color: #a98590; }
+.register-form-panel input:focus { border-color: #bd7185; outline: none; box-shadow: 0 0 0 4px rgba(177,85,110,.16), inset 2px 3px 7px rgba(160,108,117,.1); }
+.register-form-panel input[type="password"], .register-form-panel .relative input { padding-right: 42px; }
+.register-form-panel button[aria-label]:focus-visible { outline: 2px solid #a84964; outline-offset: 4px; }
+.register-form-panel .register-submit { height: 48px; border: 1px solid rgba(255,255,255,.7); border-radius: 12px; color: #fff; font-size: 15px; font-weight: 700; background: linear-gradient(180deg, #d77e91, #bd586f 48%, #a7445d); box-shadow: inset 0 2px 2px rgba(255,255,255,.55), inset 0 -3px 5px rgba(120,35,54,.2), 0 9px 20px rgba(146,61,80,.25); transition: filter .2s, box-shadow .2s; }
+.register-form-panel .register-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.register-form-panel .register-submit:focus-visible { outline: 3px solid #8d3d56; outline-offset: 3px; }
+.register-form-panel .register-submit:disabled { opacity: .7; cursor: not-allowed; }

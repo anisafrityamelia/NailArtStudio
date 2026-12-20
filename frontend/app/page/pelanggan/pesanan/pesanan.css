@@ -1,0 +1,14 @@
+﻿.pesanan-saya .pesanan-tabs button { border: 1px solid rgba(255,255,255,.85); border-radius: 12px; background: rgba(255,255,255,.5); color: #8a4760; text-shadow: none; box-shadow: inset 1px 1px 2px rgba(255,255,255,.85), 0 5px 14px rgba(91,39,57,.1); }
+.pesanan-saya .pesanan-tabs button[aria-pressed="true"] { border-color: rgba(255,255,255,.7); color: #fff; background: linear-gradient(180deg, #d77e91, #bd586f 48%, #a7445d); box-shadow: inset 0 2px 2px rgba(255,255,255,.5), 0 6px 14px rgba(146,61,80,.2); }
+.pesanan-saya .pesanan-table-card { overflow: hidden; border: 1px solid rgba(255,255,255,.8); border-radius: 16px; background: linear-gradient(145deg, rgba(255,255,250,.7), rgba(255,235,239,.43)); box-shadow: inset 2px 2px 3px rgba(255,255,255,.9), 0 12px 32px rgba(91,39,57,.13); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.pesanan-saya thead { background: rgba(205,130,151,.55); }
+.pesanan-saya tbody { background: rgba(255,255,255,.42); }
+.pesanan-saya th, .pesanan-saya td { border-color: rgba(192,135,152,.35); }
+.pesanan-saya td button { border: 1px solid rgba(255,255,255,.65); border-radius: 8px; background: linear-gradient(180deg, #d77e91, #bd586f 48%, #a7445d); box-shadow: inset 0 2px 2px rgba(255,255,255,.45), 0 4px 10px rgba(146,61,80,.18); }
+.pesanan-saya button:focus-visible { outline: 3px solid #8d3d56; outline-offset: 2px; }
+.detail-pesanan-modal { background: rgba(70,35,46,.4); }
+.detail-pesanan-card { border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: linear-gradient(145deg, rgba(255,250,248,.97), rgba(250,224,229,.96)); box-shadow: inset 2px 2px 3px rgba(255,255,255,.9), 0 18px 45px rgba(91,39,57,.25); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.detail-pesanan-header { border-color: rgba(192,135,152,.35); background: rgba(255,242,244,.96); text-shadow: none; }
+.detail-pesanan-section { border: 1px solid rgba(255,255,255,.8); border-radius: 14px; background: rgba(255,255,255,.35); box-shadow: inset 1px 1px 3px rgba(255,255,255,.8), 0 8px 20px rgba(91,39,57,.08); text-shadow: none; }
+.detail-pesanan-section input, .detail-pesanan-section textarea, .detail-pesanan-section button { border-color: rgba(255,255,255,.85); border-radius: 12px; background: rgba(255,255,255,.55); text-shadow: none; box-shadow: inset 2px 3px 7px rgba(160,108,117,.14), 0 1px 0 rgba(255,255,255,.8); }
+.detail-pesanan-card button:focus-visible { outline: 3px solid #8d3d56; outline-offset: 2px; }

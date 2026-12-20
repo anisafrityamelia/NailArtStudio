@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { LogIn, Menu, X, ChevronRight, MoreVertical, KeyRound, LogOut, Bell } from "lucide-react";
+import "./navbar.css";
 import ModalGantiPassword from "@/app/components/ui/modal-ganti-password";
 import { getUser, logout } from "@/app/lib/auth";
 import {
@@ -79,7 +80,7 @@ export default function Navbar() {
           setNotifikasi(data);
         }
 
-      } catch (error) {
+      } catch {
 
         setNotifikasi([]);
       }
@@ -142,19 +143,19 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-[#7d344b] text-white shadow-md">
+      <header className="landing-header sticky top-0 z-50 w-full text-white">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center">
             <Image
-              src="/logo full alia oye (putih).png"
-              alt="Alia Oye Logo"
+              src="/logo full nailart (putih).png"
+              alt="Nailart Logo"
               width={230}
               height={80}
               className="h-auto w-[138px] object-contain sm:w-[210px]"
             />
           </div>
 
-          <nav className="hidden items-center gap-6 md:flex lg:gap-8">
+          <nav className="landing-nav hidden items-center gap-6 md:flex lg:gap-8">
             {menuItems.map((item) => (
               <button
                 key={item.label}
@@ -313,7 +314,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth/login"
-                className="hidden items-center gap-1.5 rounded-md bg-white px-4 py-2 text-[15px] font-semibold text-[#7d344b] shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:bg-[#fce7ee] md:inline-flex"
+                className="landing-login hidden items-center gap-1.5 rounded-md bg-white px-4 py-2 text-[15px] font-semibold text-[#7d344b] shadow-soft-text transition-all duration-200 ease-out hover:-translate-y-[2px] hover:bg-[#fce7ee] md:inline-flex"
               >
                 <LogIn size={18} />
                 Masuk
@@ -336,7 +337,7 @@ export default function Navbar() {
             isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="border-t border-white/10 bg-[#7d344b] px-4 pb-4 pt-3">
+          <div className="landing-mobile-menu border-t border-white/10 px-4 pb-4 pt-3">
             <nav className="flex flex-col">
               {menuItems.map((item) => (
                 <button
@@ -417,7 +418,7 @@ export default function Navbar() {
                 <Link
                   href="/auth/login"
                   onClick={() => setIsOpen(false)}
-                  className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[15px] font-semibold text-[#7d344b] transition-all duration-200 hover:bg-[#fce7ee] active:scale-[0.98]"
+                  className="landing-login mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-[15px] font-semibold text-[#7d344b] transition-all duration-200 hover:bg-[#fce7ee] active:scale-[0.98]"
                 >
                   <LogIn size={18} />
                   Masuk

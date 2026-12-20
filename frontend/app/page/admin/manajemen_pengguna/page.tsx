@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import "../admin-pages.css";
 import Judul_Halaman from "@/app/components/ui/judul_halaman";
 import Tabel_Manajemen_Pengguna, {
     type Baris_Manajemen_Pengguna,
@@ -281,8 +282,8 @@ export default function ManajemenPenggunaPage() {
     }
 
     return (
-        <>
-            <section>
+    <div className="admin-pages-ui">
+      <section>
                 {/* Judul halaman */}
                 <Judul_Halaman title="Manajemen Pengguna" />
 
@@ -351,6 +352,6 @@ export default function ManajemenPenggunaPage() {
                 onClose={handleTutupModalHapus}
                 onConfirm={handleKonfirmasiHapus}
             />
-        </>
+        </div>
     );
 }

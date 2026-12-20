@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Plus, X } from "lucide-react";
+import "./detail-layanan.css";
 import API_BASE_URL from "@/app/lib/api";
 import BottomSheetPemesanan from "./components/bottom_sheet_pemesanan";
 import FormNailArt from "./components/form_nail_art";
@@ -136,7 +137,7 @@ export default function DetailLayananPage() {
     layanan.kategori_harga?.filter((item) => item.status === "aktif") || [];
 
   return (
-    <main className="relative min-h-screen overflow-y-auto px-4 sm:px-6">
+    <main className="detail-layanan-page relative min-h-screen overflow-y-auto px-4 sm:px-6">
       <div
         className="fixed inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/background (burgundy).png')" }}
@@ -146,13 +147,13 @@ export default function DetailLayananPage() {
 
       <div className="relative z-10 flex min-h-screen items-center justify-center px-2 py-6 md:px-6">
         <section
-          className={`max-h-[92vh] w-full overflow-y-auto rounded-2xl bg-[#ffecf2] shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text ${
+          className={`detail-layanan-card max-h-[92vh] w-full overflow-y-auto rounded-2xl bg-[#ffecf2] shadow-[0_12px_35px_rgba(125,52,75,0.20)] shadow-soft-text ${
             layanan.kategori_layanan === "remove"
               ? "max-w-md md:max-w-2xl"
               : "max-w-md md:max-w-3xl lg:max-w-5xl"
           }`}
         >
-          <div className="sticky top-0 z-10 flex items-center border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-3 shadow-soft-text">
+          <div className="detail-layanan-header sticky top-0 z-10 flex items-center border-b border-[#dd98ad] bg-[#ffecf2] px-5 py-3 shadow-soft-text">
             <button
               type="button"
               onClick={() => router.back()}
@@ -169,7 +170,7 @@ export default function DetailLayananPage() {
           </div>
 
           <div className="space-y-4 px-5 py-4 pb-6 text-xs text-[#7D344B] sm:text-sm">
-            <div className="rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
+            <div className="detail-layanan-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
               <h2 className="mb-3 text-base font-semibold text-[#7D344B]">
                 {layanan.nama_layanan}
               </h2>
@@ -215,7 +216,7 @@ export default function DetailLayananPage() {
             </div>
 
             {layanan.kategori_layanan !== "remove" && (
-              <div className="rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
+              <div className="detail-layanan-panel rounded-lg border border-[#dd98ad] bg-[#ffecf2] p-4 shadow-soft-text">
                 <div className="mb-3">
                   <h3 className="text-sm font-semibold text-[#7D344B]">
                     Kategori Harga Layanan
@@ -232,7 +233,7 @@ export default function DetailLayananPage() {
                     {daftarKategoriHarga.map((item) => (
                       <div
                         key={item.id_kategori_harga}
-                        className="overflow-hidden rounded-lg border border-[#dd98ad] bg-white/60 shadow-soft-text"
+                        className="detail-layanan-category overflow-hidden rounded-lg border border-[#dd98ad] bg-white/60 shadow-soft-text"
                       >
                         {item.url_gambar_kategori ? (
                           <img
@@ -284,7 +285,7 @@ export default function DetailLayananPage() {
 
       <div className="fixed bottom-6 right-6 z-30 flex items-center gap-3">
         {showBookingHint && !isFormOpen && (
-          <div className="animate-pulse rounded-3xl border border-[#dd98ad] bg-[#ffecf2] px-5 py-3 text-sm font-semibold text-[#7D344B] shadow-[0_8px_20px_rgba(125,52,75,0.25)]">
+          <div className="detail-layanan-hint animate-pulse rounded-3xl border border-[#dd98ad] bg-[#ffecf2] px-5 py-3 text-sm font-semibold text-[#7D344B] shadow-[0_8px_20px_rgba(125,52,75,0.25)]">
             Klik di sini untuk pesan
           </div>
         )}
@@ -295,7 +296,7 @@ export default function DetailLayananPage() {
             setIsFormOpen(true);
             setShowBookingHint(false);
           }}
-          className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E45082] to-[#7D344B] text-white shadow-[0_10px_25px_rgba(125,52,75,0.35)] transition-all duration-200 hover:-translate-y-1 hover:opacity-95"
+          className="detail-layanan-book flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#E45082] to-[#7D344B] text-white shadow-[0_10px_25px_rgba(125,52,75,0.35)] transition-all duration-200 hover:-translate-y-1 hover:opacity-95"
         >
           <Plus size={26} />
         </button>
@@ -341,7 +342,7 @@ export default function DetailLayananPage() {
 
       {previewGambar && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4 py-6">
-          <div className="relative w-full max-w-4xl rounded-lg bg-white p-3 shadow-2xl">
+          <div className="detail-layanan-preview relative w-full max-w-4xl rounded-lg bg-white p-3 shadow-2xl">
             <button
               type="button"
               onClick={() => setPreviewGambar(null)}
